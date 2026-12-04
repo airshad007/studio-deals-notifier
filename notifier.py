@@ -67,6 +67,9 @@ class Card:
     yield_bucket: str = "unverified"
     flags: list[str] = field(default_factory=list)
     age_days: int | None = None
+    comp_psf: float | None = None
+    comp_note: str = ""
+    yield_note: str = ""
 
 
 # --------------------------------------------------------------------------- data source
@@ -153,7 +156,8 @@ def _find_hits(body) -> list[dict]:
         return [x for x in body if isinstance(x, dict)]
     if not isinstance(body, dict):
         return []
-    for k in ("properties", "listings", "results", "hits", "items", "data"):
+    for k in ("properties", "listings", "transactions", "records", "results", "hits", "items",
+              "rows", "data"):
         v = body.get(k)
         if isinstance(v, list) and v and isinstance(v[0], dict):
             return v
@@ -304,6 +308,109 @@ def fetch_listings(cfg: dict, now: datetime, meta: dict,
     return list(out.values()), calls
 
 
+# --------------------------------------------------------------------------- market data
+# Registered (DLD) sales and rents per building, pulled from the API's transactions endpoint
+# about once a week and cached in deal_state.json. Fills comps and rents the building
+# table doesn't have yet.
+def _txn_rows(cfg: dict, meta: dict, area: dict, kind: str) -> list[dict]:
+    rows = []
+    for page in range(1, cfg["api"].get("txn_max_pages", 3) + 1):
+        params = {"platform": cfg["api"]["platform"], "transaction_type": kind,
+                  "location": area["location"], "time_period": "1y", "page": page}
+        body = api_get_any(cfg, cfg["api"]["transaction_paths"], params, meta, "transaction_path")
+        hits = _find_hits(body)
+        rows += hits
+        tp = _total_pages(body)
+        if not hits or not tp or page >= tp:
+            break
+        time.sleep(1)
+    return rows
+
+
+def _txn_fields(t: dict):
+    price = _num(_first(t, "price", "amount", "transaction_value", "value", "rent", "annual_rent"))
+    size_raw = _first(t, "size_sqft", "area_sqft", "size", "area", "built_up_area", "builtup_area")
+    unit = size_raw.get("unit", "") if isinstance(size_raw, dict) else ""
+    size = _num(size_raw)
+    if ("m" in str(unit).lower() and "ft" not in str(unit).lower()) or 0 < size < 150:
+        size *= SQM_TO_SQFT
+    rooms = _first(t, "bedrooms", "rooms", "beds", "property_rooms", "unit_type")
+    rooms_s = _text(rooms).lower() if rooms is not None else ""
+    studio = ("studio" in rooms_s or rooms_s.strip() in ("0", "0.0")) if rooms is not None \
+        else 0 < size <= 600
+    bldg = _first(t, "building", "building_name", "project", "project_name", "property_name",
+                  "tower", "location")
+    if isinstance(bldg, dict):
+        bldg = _first(bldg, "building", "name", "full_name", "path")
+    if isinstance(bldg, list):
+        bldg = bldg[-1].get("name") if bldg and isinstance(bldg[-1], dict) else (bldg or [""])[-1]
+    bname = _text(bldg).split(",")[0].strip()
+    when = _to_dt(_first(t, "date", "transaction_date", "instance_date", "registered_at",
+                         "registration_date", "contract_start_date", "created_at"))
+    return price, size, studio, bname, when
+
+
+def refresh_market(cfg: dict, meta: dict, now: datetime, budget_left: int) -> str:
+    """Refresh cached comps/rents if older than refresh_days. Returns a note for the log."""
+    m = meta.setdefault("market", {})
+    fetched = _to_dt(m.get("fetched"))
+    if fetched and (now - fetched).days < cfg["api"].get("market_refresh_days", 7):
+        return ""
+    if budget_left < 20:
+        return "market data not refreshed (low request budget)"
+    sales: dict[str, list] = {}
+    rents: dict[str, list] = {}
+    for area in cfg["areas"]:
+        for kind, bucket in (("sale", sales), ("rent", rents)):
+            try:
+                rows = _txn_rows(cfg, meta, area, kind)
+            except ApiError as ex:
+                return f"market data not refreshed: {ex}"
+            for t in rows:
+                price, size, studio, bname, when = _txn_fields(t)
+                ttype = _text(_first(t, "transaction_type", "type", "category")).lower()
+                if kind == "sale" and "rent" in ttype:
+                    continue
+                if not (studio and price and bname and when):
+                    continue
+                if kind == "sale" and not size:
+                    continue
+                bucket.setdefault(norm(bname), []).append(
+                    {"v": price / size if kind == "sale" else price, "d": when.date().isoformat(),
+                     "name": bname})
+    def summarise(rows: dict, months: int, min_n: int) -> dict:
+        out = {}
+        cutoff = (now.date().toordinal() - months * 30)
+        for k, lst in rows.items():
+            recent = [r for r in lst if datetime.fromisoformat(r["d"]).toordinal() >= cutoff]
+            pick = recent if len(recent) >= min_n else lst if len(lst) >= min_n + 1 else []
+            if not pick:
+                continue
+            vals = sorted(r["v"] for r in pick)
+            mid = vals[len(vals) // 2] if len(vals) % 2 else (vals[len(vals)//2 - 1] + vals[len(vals)//2]) / 2
+            ds = sorted(r["d"] for r in pick)
+            out[k] = {"name": pick[0]["name"], "value": round(mid), "n": len(pick),
+                      "from": ds[0][:7], "to": ds[-1][:7]}
+        return out
+    m["sale_psf"] = summarise(sales, 6, 2)
+    m["rent"] = summarise(rents, 12, 2)
+    m["fetched"] = now.isoformat()
+    return f"market data refreshed: {len(m['sale_psf'])} buildings with sale comps, {len(m['rent'])} with rents"
+
+
+def market_lookup(table: dict, building: str) -> dict | None:
+    n = norm(building)
+    if not n or not table:
+        return None
+    if n in table:
+        return table[n]
+    best, best_len = None, 0
+    for k, v in table.items():
+        if len(k) >= 5 and (k in n or n in k) and len(k) > best_len:
+            best, best_len = v, len(k)
+    return best
+
+
 # --------------------------------------------------------------------------- scoring
 def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
@@ -337,24 +444,44 @@ def bucket_yield(gross: float, net: float, t: dict) -> str:
     return "poor"
 
 
-def score(l: Listing, cfg: dict, now: datetime) -> Card:
+def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> Card:
     b = match_building(l.building, cfg["buildings"])
     c = Card(listing=l, bldg=b)
+    market = market or {}
     if l.created_at:
         c.age_days = (now - l.created_at).days
 
+    # Sales comps: live DLD data from the API first, then the curated building table.
     psf = l.price / l.size_sqft if l.size_sqft else None
-    comp = (b or {}).get("dld_comp_psf")
-    if psf and comp:
-        c.discount_pct = (comp - psf) / comp * 100
+    auto = market_lookup(market.get("sale_psf", {}), l.building) or (
+        market_lookup(market.get("sale_psf", {}), b["name"]) if b else None)
+    if auto:
+        c.comp_psf = auto["value"]
+        c.comp_note = f"{auto['n']} DLD sales {auto['from']}–{auto['to']}"
+    elif (b or {}).get("dld_comp_psf"):
+        c.comp_psf = b["dld_comp_psf"]
+        c.comp_note = str(b.get("dld_comp_note", "building table"))
+    if psf and c.comp_psf:
+        c.discount_pct = (c.comp_psf - psf) / c.comp_psf * 100
         c.discount_bucket = bucket_discount(c.discount_pct, cfg["scoring"]["discount"])
 
-    rent = l.stated_rent or (b or {}).get("studio_rent")
+    # Yield: stated rent > live Ejari rents > building table; service charge from table or estimate.
+    auto_rent = market_lookup(market.get("rent", {}), l.building) or (
+        market_lookup(market.get("rent", {}), b["name"]) if b else None)
+    rent = l.stated_rent or (auto_rent or {}).get("value") or (b or {}).get("studio_rent")
+    rent_src = ("listing" if l.stated_rent else
+                f"{auto_rent['n']} rent contracts" if auto_rent else "building table")
     sc = (b or {}).get("service_charge_psf")
+    sc_note = ""
+    if sc is None and cfg["scoring"].get("default_service_charge_psf"):
+        sc = cfg["scoring"]["default_service_charge_psf"]
+        sc_note = f", service charge est. AED {sc}/sq ft"
     if rent and sc is not None and l.size_sqft:
         c.yield_gross = rent / l.price * 100
         c.yield_net = (rent - sc * l.size_sqft) / l.price * 100
         c.yield_bucket = bucket_yield(c.yield_gross, c.yield_net, cfg["scoring"]["yield"])
+        c.yield_note = f"rent AED {rent:,.0f} ({rent_src}){sc_note}"
+    sc = (b or {}).get("service_charge_psf")       # only real figures trigger the warning
 
     w = cfg["scoring"]["warnings"]
     if not l.permit and w.get("flag_missing_permit", True):
@@ -420,15 +547,15 @@ def fmt_card(c: Card, cfg: dict, now: datetime) -> str:
         real = "real deal" if c.discount_bucket != "poor" else "not a real deal"
         rel = (f"{c.discount_pct:.1f}% below" if c.discount_pct >= 0
                else f"{abs(c.discount_pct):.1f}% ABOVE")
-        disc = (f"{rel} DLD comps (AED {b['dld_comp_psf']:,}/sq ft, "
-                f"{e(str(b.get('dld_comp_note', '')))}) — {ICON[c.discount_bucket]} "
+        disc = (f"{rel} DLD comps (AED {c.comp_psf:,.0f}/sq ft, "
+                f"{e(c.comp_note)}) — {ICON[c.discount_bucket]} "
                 f"<b>{c.discount_bucket.upper()}</b> · {real}")
     else:
         disc = f"{ICON['unverified']} no DLD comps in config"
 
     if c.yield_gross is not None:
         yld = (f"{ICON[c.yield_bucket]} <b>{c.yield_bucket.upper()}</b> — gross "
-               f"{c.yield_gross:.1f}% / net {c.yield_net:.1f}%")
+               f"{c.yield_gross:.1f}% / net {c.yield_net:.1f}% · {e(c.yield_note)}")
     else:
         yld = f"{ICON['unverified']} unverified (no rent/service charge data)"
 
@@ -512,6 +639,19 @@ def main():
                 l = _hit_to_listing(h, cfg, area["name"])
                 print(f"parsed: {l.building or '?'} | AED {l.price:,.0f} | {l.size_sqft} sq ft"
                       f" | status={l.completion_status or '?'} | listed={l.created_at} | {l.url}")
+        for kind in ("sale", "rent"):
+            try:
+                rows = _txn_rows(dict(cfg, api=dict(cfg["api"], txn_max_pages=1)), meta, area, kind)
+            except ApiError as ex:
+                print(f"transactions ({kind}): {ex}")
+                continue
+            print(f"\ntransactions ({kind}) path: {meta.get('transaction_path')}, rows on page 1: {len(rows)}")
+            if rows:
+                print("first raw row:\n" + json.dumps(rows[0], indent=1, ensure_ascii=False)[:3000])
+                for t in rows[:8]:
+                    price, size, studio, bname, when = _txn_fields(t)
+                    print(f"parsed: {bname or '?'} | AED {price:,.0f} | {size:.0f} sq ft | "
+                          f"studio={studio} | {when}")
         return
     out = ((lambda s: print(s + "\n" + "-" * 40))
            if (args.dry_run or args.print_only) else send_telegram)
@@ -550,6 +690,9 @@ def main():
                 listings, calls = fetch_listings(cfg, now, meta, page_budget=budget - used)
                 print(f"{len(listings)} listings fetched with {calls} search request(s)",
                       file=sys.stderr)
+                market_note = refresh_market(cfg, meta, now, budget - used - API_USAGE["calls"])
+                if market_note:
+                    print(market_note, file=sys.stderr)
                 if not listings:
                     problem = "API returned 0 listings (check location IDs / API changes)"
                 elif not any(l.created_at for l in listings):
@@ -580,11 +723,28 @@ def main():
         if why:
             removed[why] = removed.get(why, 0) + 1
             continue
-        cards.append(score(l, cfg, now))
+        cards.append(score(l, cfg, now, meta.get("market")))
 
+    # Which cards to send. Listings that can't be scored against registered sales are held
+    # back (counted in the summary), and pre-2019 buildings only get a card when the
+    # discount is Good or Great.
     min_rank = RANK[cfg["notify"]["min_discount_bucket"]]
-    cards = [c for c in cards if RANK[c.discount_bucket] <= min_rank
-             or (c.discount_bucket == "unverified" and cfg["notify"]["include_unverified"])]
+    min_year = cfg["filters"]["min_completion_year"]
+    held: dict[str, int] = {}
+    keep = []
+    for c in cards:
+        yr = (c.bldg or {}).get("completion_year")
+        if c.discount_bucket == "unverified" and not cfg["notify"]["include_unverified"]:
+            held[c.listing.building or "unknown building"] = held.get(
+                c.listing.building or "unknown building", 0) + 1
+        elif RANK[c.discount_bucket] > min_rank and c.discount_bucket != "unverified":
+            removed["at or above market"] = removed.get("at or above market", 0) + 1
+        elif yr and yr < min_year and RANK[c.discount_bucket] > RANK["good"]:
+            removed[f"pre-{min_year} building, not a strong deal"] = removed.get(
+                f"pre-{min_year} building, not a strong deal", 0) + 1
+        else:
+            keep.append(c)
+    cards = keep
     cards.sort(key=lambda c: (RANK[c.discount_bucket], -(c.discount_pct or -99), len(c.flags)))
 
     # De-duplication. Two keys are tracked in deal_state.json:
@@ -625,10 +785,15 @@ def main():
             or (now.date() - datetime.fromisoformat(v.get("last_seen", today)).date()).days
             <= keep_days}
 
+    held_line = ""
+    if held:
+        names = sorted(held, key=lambda k: -held[k])
+        held_line = (f" Held back, no sales data yet: {sum(held.values())} "
+                     f"({', '.join(names[:6])}{'…' if len(names) > 6 else ''}).")
     summary = (f"📊 Run {now:%Y-%m-%d %H:%M} UTC — {len(listings)} fetched, "
                f"{len(cards)} passed, {sent} new card(s). Removed: "
                + (", ".join(f"{k} {v}" for k, v in sorted(removed.items())) or "none")
-               + "." + usage_line)
+               + "." + held_line + usage_line)
     if cfg["notify"].get("send_summary") and (sent or cfg["notify"].get("summary_when_empty")):
         out(summary)
     else:

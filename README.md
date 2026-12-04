@@ -15,8 +15,18 @@ than 100 remain.
 Each run:
 1. **Hard filters:** drops off-plan units, listings older than **20 days**, and anything over
    AED 500K. Buildings completed before 2016 are dropped too.
-2. **Scores** every remaining listing against `buildings.json`, the curated building table.
-3. **Sends one card** per new listing. A listing is sent again only if its price drops.
+2. **Scores** every remaining listing against registered (DLD) sales and rents for its building.
+   Once a week the bot pulls the last year of studio sales and rent contracts for each area from
+   the API's transactions endpoint (about 6 requests) and caches them in `deal_state.json`.
+   `buildings.json`, the curated building table, adds completion year, developer, reviews,
+   occupancy and mosque, and supplies comps where the API has none.
+3. **Sends one card** per new listing that is a real deal (at least 8% below recent sales).
+   A listing is sent again only if its price drops.
+   - Listings with **no sales data** for their building are held back, not sent. The summary
+     line names those buildings, so you can add them to `buildings.json`.
+   - **Pre-2019 buildings** only get a card when the discount is Good or Great (10%+).
+   - Yield uses the building's real service charge when known, otherwise an estimate of
+     AED 15/sq ft (`default_service_charge_psf`), and the card says so.
 
 ## What's on a card
 | Line | Meaning |
@@ -31,8 +41,8 @@ Each run:
 | 🕌 Mosque | nearest mosque and walking minutes (for info, never filters) |
 | ⚠️ Flags | count and list: maintenance complaints, occupancy <90%, unit <350 sq ft, service charge >AED 18/sq ft, hotel apartment, older building, building not in the table. The API doesn't provide permit numbers, so that flag is off (`flag_missing_permit` in `config.json`). |
 
-Only Great, Good and Fair deals get a card, plus listings with no sales data on file yet,
-marked unverified. You can change this in `config.json` → `notify`.
+Only Great, Good and Fair deals get a card. To also get cards for listings with no sales data,
+set `notify.include_unverified` to `true` in `config.json`.
 
 ## Setup
 1. **Create a Telegram bot:** message @BotFather, send `/newbot` and copy the token.
@@ -81,3 +91,5 @@ The bot sends a 🚨 message to Telegram instead of going quiet. Common causes:
   `x-rapidapi-host` shown in RapidAPI's code snippet for the search endpoint.
 - **0 listings, or listings without dates:** the API's response format changed. Run the workflow
   with **probe** and check the raw listing in the log.
+- **Everything held back as "no sales data":** the transactions data isn't being read. The
+  **probe** log also prints one raw sale and rent record; share it so the parsing can be adjusted.

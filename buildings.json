@@ -21,6 +21,8 @@
   {"area": "JVC", "name": "Serenity Lakes", "off_plan": true},
   {"area": "JVC", "name": "The First Collection", "hotel_apartment": true},
   {"area": "JVC", "name": "FIVE Jumeirah Village", "hotel_apartment": true},
+  {"area": "JVC", "name": "Diamond Views", "aliases": ["Diamond Views 1", "Diamond Views 2", "Diamond Views 3", "Diamond Views I", "Diamond Views II", "Diamond Views III"], "completion_year": 2010, "developer": "Diamond Developers"},
+  {"area": "JVC", "name": "Emirates Gardens", "aliases": ["Gardenia 1", "Gardenia 2", "Magnolia 1", "Magnolia 2", "Lavender 1", "Lavender 2", "Mulberry 1", "Mulberry 2", "Gardenia", "Magnolia", "Lavender", "Mulberry"], "completion_year": 2010, "developer": "DAMAC Properties"},
   {"area": "Arjan", "name": "Resortz by Danube", "aliases": ["Resortz"], "completion_year": 2019, "developer": "Danube Properties", "developer_tier": 2, "dld_comp_note": "studio sold AED 450K on 5 Nov 2026 (size unknown)"},
   {"area": "Arjan", "name": "Samana Greens", "completion_year": 2020, "developer": "Samana Developers", "developer_tier": 2},
   {"area": "Arjan", "name": "La Fontana", "aliases": ["La Fontana Apartments", "La Fontana Di Trevi"], "completion_year": 2023, "developer": "Triveni Group", "dld_comp_psf": 833, "dld_comp_note": "1 sale, Jul 2025"},
