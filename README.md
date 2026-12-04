@@ -3,11 +3,14 @@
 Sends a Telegram card for each below-market studio for sale in Arjan, JVC and JVT, Dubai.
 It runs on GitHub Actions twice a day, so your laptop doesn't need to be on.
 
-Listings come from the **Bayut API on RapidAPI**
-([uae-real-estate3 by happyendpoint](https://rapidapi.com/happyendpoint/api/uae-real-estate3)),
-because bayut.com blocks GitHub's servers. The free plan allows 900 requests a month. Each run
-makes one search across all three areas, newest first, and stops paging at the listing-age
-cutoff, so it typically uses 2–5 requests.
+Listings come from the **UAE Real Estate API on RapidAPI**
+([uae-real-estate-api by Happy Endpoint](https://rapidapi.com/happyendpoint/api/uae-real-estate-api)),
+because the property sites block GitHub's servers. It uses Property Finder data by default
+(`"platform": "propertyfinder"` in `config.json`; `"other"` switches to the alternative source).
+The free Basic plan allows 900 requests a month. Each run makes one search per area (3 requests),
+newest first, and only pages further if the 20-day window doesn't fit on one page. That's about
+180 requests a month at two runs a day. The bot pauses itself at 800 and warns you when fewer
+than 100 remain.
 
 Each run:
 1. **Hard filters:** drops off-plan units, listings older than **20 days**, and anything over
@@ -36,25 +39,25 @@ marked unverified. You can change this in `config.json` → `notify`.
 2. **Get your chat ID:** send your bot any message, then open
    `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`.
 3. **Get a RapidAPI key:** sign up at rapidapi.com, open the
-   [uae-real-estate3 API](https://rapidapi.com/happyendpoint/api/uae-real-estate3),
+   [UAE Real Estate API](https://rapidapi.com/happyendpoint/api/uae-real-estate-api),
    subscribe to the free **Basic** plan, and copy your `X-RapidAPI-Key`.
 4. **Add the repository secrets** (Settings → Secrets and variables → Actions):
    `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and `RAPIDAPI_KEY`.
 5. **Set workflow permissions to read and write** (Settings → Actions → General → Workflow
    permissions). The workflow commits `deal_state.json` after each run; without write access,
    the same listings get sent again.
-6. **Test:** Actions → *Studio Deals Telegram Notifier* → Run workflow. Or run it locally:
+6. **Test:** Actions → *Studio Deals Telegram Notifier* → Run workflow. Choose **probe** first:
+   it prints the API host, path and one raw listing in the run log, without sending anything.
+   Then run it again with **send**. Or run it locally:
    ```
    python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
    cp .env.example .env              # fill in your keys
    python notifier.py test           # offline, sample listings, prints cards
-   python notifier.py probe          # checks the API key, prints location IDs and one raw listing
+   python notifier.py probe          # checks the API key, prints one raw listing
    python notifier.py send --dry-run # live data, prints cards, sends nothing
    python notifier.py send           # live data, sends to Telegram
    ```
-   After the first `probe`, copy the three location IDs it prints into `config.json`
-   (`areas[].location_id`). That saves 3 requests per run.
 
 ## Files
 | File | What it is |
@@ -74,5 +77,7 @@ page. When it changes, you get a phone notification. Copy the JSON from that pag
 The bot sends a 🚨 message to Telegram instead of going quiet. Common causes:
 - **`RAPIDAPI_KEY secret is missing` / HTTP 401 or 403:** the key is wrong, or you haven't subscribed to the plan.
 - **HTTP 429:** the monthly quota is used up. Run once a day instead, or upgrade the plan.
-- **0 listings, or listings without dates:** the API's response format changed. Run
-  `python notifier.py probe` and check the raw listing it prints.
+- **HTTP 403 "not subscribed" or a host error:** check `api.host` in `config.json` against the
+  `x-rapidapi-host` shown in RapidAPI's code snippet for the search endpoint.
+- **0 listings, or listings without dates:** the API's response format changed. Run the workflow
+  with **probe** and check the raw listing in the log.

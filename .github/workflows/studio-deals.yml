@@ -3,7 +3,13 @@ name: Studio Deals Telegram Notifier
 on:
   schedule:
     - cron: "17 5,15 * * *"   # 09:17 and 19:17 Dubai time (UTC+4)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "send = normal run; probe = print one raw API listing in the log (uses 1 request)"
+        type: choice
+        options: [send, probe]
+        default: send
 
 permissions:
   contents: write   # commits deal_state.json so the same listing isn't sent twice
@@ -27,8 +33,9 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
-        run: python notifier.py send
+        run: python notifier.py ${{ inputs.mode || 'send' }}
       - name: Commit deal state
+        if: ${{ (inputs.mode || 'send') == 'send' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

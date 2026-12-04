@@ -1,37 +1,32 @@
 {
   "api": {
-    "host": "uae-real-estate3.p.rapidapi.com",
-    "max_pages": 10,
+    "host": "uae-real-estate-api.p.rapidapi.com",
+    "platform": "propertyfinder",
+    "search_paths": [
+      "/search-properties",
+      "/uae-re-search-properties"
+    ],
+    "autocomplete_paths": [
+      "/autocomplete",
+      "/uae-re-autocomplete"
+    ],
+    "max_pages": 5,
     "monthly_budget": 800,
     "warn_remaining": 100,
-    "_note": "Bayut API on RapidAPI (happyendpoint). Free plan hard limit: 900 requests/month. Runs pause at monthly_budget; location IDs are looked up once and saved in deal_state.json."
+    "_note": "UAE Real Estate API on RapidAPI (happyendpoint). platform: 'propertyfinder' (search by area name) or 'other' (Bayut-style, needs location IDs, looked up once). Free plan hard limit 900 requests/month; runs pause at monthly_budget."
   },
   "areas": [
     {
       "name": "Arjan",
-      "location_query": "Arjan",
-      "aliases": [
-        "Arjan"
-      ],
-      "location_id": null
+      "location": "Arjan"
     },
     {
       "name": "JVC",
-      "location_query": "Jumeirah Village Circle",
-      "aliases": [
-        "Jumeirah Village Circle",
-        "JVC"
-      ],
-      "location_id": null
+      "location": "Jumeirah Village Circle"
     },
     {
       "name": "JVT",
-      "location_query": "Jumeirah Village Triangle",
-      "aliases": [
-        "Jumeirah Village Triangle",
-        "JVT"
-      ],
-      "location_id": null
+      "location": "Jumeirah Village Triangle"
     }
   ],
   "filters": {

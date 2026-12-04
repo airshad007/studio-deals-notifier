@@ -79,7 +79,7 @@ class ApiError(RuntimeError):
 API_USAGE = {"calls": 0, "remaining": None}   # filled in by api_get during a run
 
 
-def api_get(cfg: dict, path: str, params: dict) -> dict:
+def api_get(cfg: dict, path: str, params: dict) -> dict | list:
     key = os.getenv("RAPIDAPI_KEY")
     if not key:
         raise ApiError("RAPIDAPI_KEY secret is missing")
@@ -98,37 +98,99 @@ def api_get(cfg: dict, path: str, params: dict) -> dict:
             raise ApiError(f"{path} HTTP {r.status_code}: {r.text[:200]}")
         body = r.json()
         if isinstance(body, dict) and body.get("success") is False:
-            raise ApiError(f"{path}: {body.get('message') or body}")
-        return body.get("data", body) if isinstance(body, dict) else body
+            raise ApiError(f"{path}: {body.get('message') or body.get('error') or body}")
+        return body
     raise ApiError(f"{path}: rate limited (HTTP 429) - monthly quota may be used up")
+
+
+def api_get_any(cfg: dict, paths: list[str], params: dict, meta: dict, key: str):
+    """Try candidate endpoint paths; remember the one that works in deal_state.json."""
+    known = meta.get(key)
+    order = [known] + [p for p in paths if p != known] if known else paths
+    last = None
+    for path in order:
+        try:
+            body = api_get(cfg, path, params)
+            meta[key] = path
+            return body
+        except ApiError as ex:
+            last = ex
+            if " HTTP 404" not in str(ex):
+                raise
+    raise last or ApiError("no endpoint path worked")
 
 
 def _text(v) -> str:
     """API text fields may be plain strings or {"en": ...} objects."""
     if isinstance(v, dict):
-        return str(v.get("en") or next(iter(v.values()), ""))
+        return str(v.get("en") or v.get("name") or v.get("full_name")
+                   or next((x for x in v.values() if isinstance(x, str)), ""))
     return str(v or "")
 
 
-def resolve_location_ids(cfg: dict, meta: dict | None = None) -> list[str]:
-    """Location IDs from config.json, else from the saved state, else looked up once."""
-    cache = (meta or {}).setdefault("location_ids", {}) if meta is not None else {}
-    ids = []
+def _num(v) -> float:
+    """Numbers may arrive as 500000, "500,000", or {"value": 500000, ...}."""
+    if isinstance(v, dict):
+        v = v.get("value", v.get("amount", v.get("sqft", v.get("price"))))
+    if isinstance(v, str):
+        v = re.sub(r"[^0-9.]", "", v)
+    try:
+        return float(v or 0)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _first(d: dict, *keys):
+    for k in keys:
+        if isinstance(d, dict) and d.get(k) not in (None, "", [], {}):
+            return d[k]
+    return None
+
+
+def _find_hits(body) -> list[dict]:
+    """Locate the list of listings wherever the API nests it."""
+    if isinstance(body, list):
+        return [x for x in body if isinstance(x, dict)]
+    if not isinstance(body, dict):
+        return []
+    for k in ("properties", "listings", "results", "hits", "items", "data"):
+        v = body.get(k)
+        if isinstance(v, list) and v and isinstance(v[0], dict):
+            return v
+        if isinstance(v, dict):
+            found = _find_hits(v)
+            if found:
+                return found
+    return []
+
+
+def _total_pages(body):
+    for d in (body, body.get("data") if isinstance(body, dict) else None,
+              body.get("pagination") if isinstance(body, dict) else None,
+              (body.get("data") or {}).get("pagination") if isinstance(body, dict)
+              and isinstance(body.get("data"), dict) else None):
+        if isinstance(d, dict):
+            t = _first(d, "totalPages", "total_pages", "pages", "page_count")
+            if t:
+                return int(_num(t))
+    return None
+
+
+def resolve_location_ids(cfg: dict, meta: dict) -> dict:
+    """Only needed for platform 'other' (Bayut-style location IDs)."""
+    cache = meta.setdefault("location_ids", {})
     for area in cfg["areas"]:
         if area.get("location_id") or cache.get(area["name"]):
-            ids.append(str(area.get("location_id") or cache[area["name"]]))
             continue
-        data = api_get(cfg, "/autocomplete", {"query": area["location_query"], "langs": "en"})
-        locs = data.get("locations", data.get("hits", [])) if isinstance(data, dict) else data
+        body = api_get_any(cfg, cfg["api"]["autocomplete_paths"],
+                           {"query": area["location"], "platform": cfg["api"]["platform"]},
+                           meta, "autocomplete_path")
+        locs = _find_hits(body)
         if not locs:
-            raise ApiError(f"no location found for '{area['location_query']}'")
+            raise ApiError(f"no location found for '{area['location']}'")
         best = locs[0]
-        ids.append(str(best["externalID"]))
-        cache[area["name"]] = str(best["externalID"])
-        print(f"  {area['name']}: location_id {best['externalID']} "
-              f"({_text(best.get('name'))}) - add to config.json to save a request",
-              file=sys.stderr)
-    return ids
+        cache[area["name"]] = str(_first(best, "location_id", "externalID", "id"))
+    return {a["name"]: str(a.get("location_id") or cache[a["name"]]) for a in cfg["areas"]}
 
 
 def _to_dt(v) -> datetime | None:
@@ -143,35 +205,50 @@ def _to_dt(v) -> datetime | None:
         return None
 
 
-def _hit_to_listing(hit: dict, cfg: dict) -> Listing:
-    area_val = float(hit.get("area") or 0)
-    # Bayut stores area in square metres; anything that small is converted to sq ft.
-    size = area_val * SQM_TO_SQFT if 0 < area_val < 150 else area_val
-    locs = [_text(x.get("name")) if isinstance(x, dict) else _text(x)
-            for x in (hit.get("location") or [])]
-    title = _text(hit.get("title"))
-    area_names = [a["name"] for a in cfg["areas"]]
-    area_aliases = {a["name"]: [a["name"], *a.get("aliases", [])] for a in cfg["areas"]}
-    area = next((a for a in area_names for loc in locs
-                 if any(norm(x) and norm(x) in norm(loc) for x in area_aliases[a])), "")
-    building = locs[-1] if len(locs) >= 4 else ""      # UAE > Dubai > Area > (District) > Building
+def _hit_to_listing(hit: dict, cfg: dict, area: str = "") -> Listing:
+    # size: sq ft preferred; tiny numbers are square metres
+    size_raw = _first(hit, "size_sqft", "area_sqft", "size", "area", "builtup_area", "built_up_area")
+    unit = size_raw.get("unit", "") if isinstance(size_raw, dict) else ""
+    size = _num(size_raw)
+    if "m" in str(unit).lower() and "ft" not in str(unit).lower() or 0 < size < 150:
+        size *= SQM_TO_SQFT
+    title = _text(_first(hit, "title", "name", "headline"))
+    loc = _first(hit, "location", "location_tree", "address")
+    loc_parts: list[str] = []
+    if isinstance(loc, list):                      # Bayut style: [UAE, Dubai, Area, ..., Building]
+        loc_parts = [_text(x.get("name")) if isinstance(x, dict) else _text(x) for x in loc]
+        loc_parts = list(reversed(loc_parts))      # most specific first
+    elif isinstance(loc, dict):                    # Property Finder style: full_name "Bldg, Area, Dubai"
+        full = _text(_first(loc, "full_name", "path", "name"))
+        loc_parts = [x.strip() for x in re.split(r"[,>]", full) if x.strip()]
+    elif isinstance(loc, str):
+        loc_parts = [x.strip() for x in re.split(r"[,>]", loc) if x.strip()]
+    building = _text(_first(hit, "building", "building_name", "tower", "project_name"))
     if not building:
-        proj = hit.get("project") or {}
-        building = _text(proj.get("name") or proj.get("title")) if isinstance(proj, dict) else ""
-    if not building:                                      # last resort: a known name in the title
+        known = next((p for p in loc_parts if match_building(p, cfg["buildings"])), "")
+        building = known or (loc_parts[0] if len(loc_parts) >= 3 else "")
+    if not building:
         b = match_building(title, cfg["buildings"])
         building = b["name"] if b else ""
-    b = match_building(building, cfg["buildings"])
-    area = area or (b or {}).get("area", "")
-    created = _to_dt(hit.get("reactivatedAt") or hit.get("createdAt") or hit.get("updatedAt"))
-    permit = (hit.get("permitNumber") or hit.get("permit_number")
-              or (hit.get("extraFields") or {}).get("dldPermitNumber"))
-    ext = str(hit.get("externalID") or hit.get("id"))
+    created = _to_dt(_first(hit, "listed_date", "listedDate", "added_on", "date_listed",
+                            "published_at", "posted_at", "reactivatedAt", "createdAt",
+                            "created_at", "updatedAt", "updated_at"))
+    permit = _first(hit, "permit_number", "permitNumber", "dld_permit_number", "rera",
+                    "rera_permit", "trakheesi_permit")
+    if isinstance(permit, dict):
+        permit = _first(permit, "number", "value", "permit_number")
+    ext = str(_first(hit, "id", "listing_id", "property_id", "externalID", "reference") or "")
+    url = _text(_first(hit, "share_url", "url", "link", "details_url", "property_url"))
+    if url.startswith("/"):
+        url = "https://www.propertyfinder.ae" + url
+    if not url:
+        url = (f"https://www.bayut.com/property/details-{ext}.html"
+               if cfg["api"]["platform"] == "other" else "")
+    status = _text(_first(hit, "completion_status", "completionStatus", "status")).lower()
     l = Listing(
-        id=ext, area=area or "Dubai", building=building, price=float(hit.get("price") or 0),
-        size_sqft=round(size), completion_status=_text(hit.get("completionStatus")).lower(),
-        created_at=created, permit=permit or None, title=title,
-        url=f"https://www.bayut.com/property/details-{ext}.html",
+        id=ext, area=area or "Dubai", building=building, price=_num(_first(hit, "price", "amount")),
+        size_sqft=round(size), completion_status=status, created_at=created,
+        permit=str(permit) if permit else None, title=title, url=url,
     )
     _tenancy_from_title(l)
     return l
@@ -188,33 +265,42 @@ def _tenancy_from_title(l: Listing):
         l.stated_rent = float(m.group(1)) * 1000
 
 
-def search_params(cfg: dict, ids: list[str], page: int) -> dict:
-    return {"purpose": "for-sale", "location_ids": ",".join(ids), "property_type": "apartments",
-            "rooms": "0", "price_max": cfg["filters"]["price_max"],
-            "completion_status": "completed", "sort_order": "latest", "page": page, "langs": "en"}
+def search_params(cfg: dict, area: dict, page: int, loc_ids: dict | None) -> dict:
+    p = {"platform": cfg["api"]["platform"], "purpose": "buy", "property_type": "apartment",
+         "bedrooms": "0", "completion_status": "ready", "price_max": cfg["filters"]["price_max"],
+         "sort": "newest", "page": page}
+    if loc_ids:
+        p["location_id"] = loc_ids[area["name"]]
+    else:
+        p["location"] = area["location"]
+    return p
 
 
-def fetch_listings(cfg: dict, now: datetime, meta: dict | None = None,
-                   page_budget: int = 10) -> tuple[list[Listing], int]:
-    """All areas in one search, newest first; stop paging past the listing-age cutoff."""
-    ids = resolve_location_ids(cfg, meta)
+def fetch_listings(cfg: dict, now: datetime, meta: dict,
+                   page_budget: int = 30) -> tuple[list[Listing], int]:
+    """One search per area, newest first; stop paging at the listing-age cutoff."""
+    loc_ids = resolve_location_ids(cfg, meta) if cfg["api"]["platform"] == "other" else None
     max_age = cfg["filters"]["max_listing_age_days"]
     out: dict[str, Listing] = {}
     calls = 0
-    for page in range(1, min(cfg["api"].get("max_pages", 10), page_budget) + 1):
-        data = api_get(cfg, "/search-property", search_params(cfg, ids, page))
-        calls += 1
-        hits = data.get("properties", data.get("hits", [])) if isinstance(data, dict) else data
-        page_listings = [_hit_to_listing(h, cfg) for h in hits or []]
-        for l in page_listings:
-            out.setdefault(l.id, l)
-        dated = [l.created_at for l in page_listings if l.created_at]
-        total_pages = data.get("totalPages") if isinstance(data, dict) else None
-        if not hits or (total_pages and page >= total_pages):
-            break
-        if dated and all((now - d).days > max_age for d in dated):
-            break                                         # whole page is past the cutoff
-        time.sleep(1)
+    for area in cfg["areas"]:
+        for page in range(1, cfg["api"].get("max_pages", 5) + 1):
+            if calls >= page_budget:
+                return list(out.values()), calls
+            body = api_get_any(cfg, cfg["api"]["search_paths"],
+                               search_params(cfg, area, page, loc_ids), meta, "search_path")
+            calls += 1
+            hits = _find_hits(body)
+            page_listings = [_hit_to_listing(h, cfg, area["name"]) for h in hits]
+            for l in page_listings:
+                out.setdefault(l.id or f"{l.building}|{l.size_sqft}|{l.price}", l)
+            dated = [l.created_at for l in page_listings if l.created_at]
+            tp = _total_pages(body)
+            if not hits or (tp and page >= tp):
+                break
+            if dated and all((now - d).days > max_age for d in dated):
+                break                                     # this page is past the cutoff
+            time.sleep(1)
     return list(out.values()), calls
 
 
@@ -297,7 +383,8 @@ def hard_filter(l: Listing, cfg: dict, now: datetime) -> str | None:
     if l.price > f["price_max"]:
         return "over price cap"
     b = match_building(l.building, cfg["buildings"])
-    if l.completion_status and l.completion_status not in ("completed", "ready"):
+    st = l.completion_status.replace("-", "_")
+    if "off" in st or "construction" in st:
         return "off-plan"
     if b and b.get("off_plan"):
         return "off-plan (building not handed over)"
@@ -406,19 +493,25 @@ def main():
     now = (datetime.fromisoformat(args.now).replace(tzinfo=timezone.utc)
            if args.now else datetime.now(timezone.utc))
 
-    if args.cmd == "probe":   # uses 1-4 API requests
-        ids = resolve_location_ids(cfg)
-        data = api_get(cfg, "/search-property", search_params(cfg, ids, 1))
-        hits = data.get("properties", data.get("hits", [])) if isinstance(data, dict) else data
-        print(f"location_ids: {ids}")
-        print(f"total matching: {data.get('total') if isinstance(data, dict) else '?'}, "
-              f"pages: {data.get('totalPages') if isinstance(data, dict) else '?'}")
+    if args.cmd == "probe":   # uses 1-2 API requests
+        meta: dict = {}
+        area = cfg["areas"][0]
+        loc_ids = resolve_location_ids(cfg, meta) if cfg["api"]["platform"] == "other" else None
+        params = search_params(cfg, area, 1, loc_ids)
+        body = api_get_any(cfg, cfg["api"]["search_paths"], params, meta, "search_path")
+        hits = _find_hits(body)
+        print(f"host: {cfg['api']['host']}  path: {meta.get('search_path')}  params: {params}")
+        print(f"requests left on plan: {API_USAGE['remaining']}")
+        top = {k: (f"<list of {len(v)}>" if isinstance(v, list) else v)
+               for k, v in body.items()} if isinstance(body, dict) else type(body).__name__
+        print("top-level keys:", json.dumps(top, default=str)[:1500])
+        print(f"listings on page 1: {len(hits)}")
         if hits:
-            print("first raw listing:\n" + json.dumps(hits[0], indent=1, ensure_ascii=False)[:4000])
-            for h in hits[:5]:
-                l = _hit_to_listing(h, cfg)
-                print(f"parsed: {l.area} | {l.building} | AED {l.price:,.0f} | {l.size_sqft} sq ft"
-                      f" | {l.completion_status} | {l.created_at}")
+            print("first raw listing:\n" + json.dumps(hits[0], indent=1, ensure_ascii=False)[:6000])
+            for h in hits[:8]:
+                l = _hit_to_listing(h, cfg, area["name"])
+                print(f"parsed: {l.building or '?'} | AED {l.price:,.0f} | {l.size_sqft} sq ft"
+                      f" | status={l.completion_status or '?'} | listed={l.created_at} | {l.url}")
         return
     out = ((lambda s: print(s + "\n" + "-" * 40))
            if (args.dry_run or args.print_only) else send_telegram)
