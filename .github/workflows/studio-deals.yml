@@ -1,0 +1,37 @@
+name: Studio Deals Telegram Notifier
+
+on:
+  schedule:
+    - cron: "17 5,15 * * *"   # 09:17 and 19:17 Dubai time (UTC+4)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # commits deal_state.json so the same listing isn't sent twice
+
+concurrency:
+  group: studio-deals
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Scrape, score and send deal cards
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SCRAPER_PROXY: ${{ secrets.SCRAPER_PROXY }}   # optional
+        run: python notifier.py send
+      - name: Commit deal state
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deal_state.json
+          git diff --cached --quiet || git commit -m "Update deal state [skip ci]"
+          git pull --rebase --quiet && git push

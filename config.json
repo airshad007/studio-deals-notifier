@@ -1,0 +1,56 @@
+{
+  "areas": [
+    {
+      "name": "Arjan",
+      "bayut_slug": "arjan"
+    },
+    {
+      "name": "JVC",
+      "bayut_slug": "jumeirah-village-circle-jvc"
+    },
+    {
+      "name": "JVT",
+      "bayut_slug": "jumeirah-village-triangle-jvt"
+    }
+  ],
+  "max_pages": 8,
+  "filters": {
+    "price_max": 500000,
+    "max_listing_age_days": 60,
+    "min_completion_year": 2019,
+    "hide_before_year": 2016
+  },
+  "scoring": {
+    "discount": {
+      "great": 15,
+      "good": 10,
+      "fair": 8
+    },
+    "yield": {
+      "great": {
+        "gross": 8.0,
+        "net": 6.5
+      },
+      "good": {
+        "gross": 7.0,
+        "net": 5.5
+      },
+      "fair": {
+        "gross": 6.0,
+        "net": 4.5
+      }
+    },
+    "warnings": {
+      "min_occupancy_pct": 90,
+      "small_unit_sqft": 350,
+      "max_service_charge_psf": 18
+    }
+  },
+  "notify": {
+    "min_discount_bucket": "fair",
+    "include_unverified": true,
+    "send_summary": true,
+    "summary_when_empty": false,
+    "forget_after_days": 60
+  }
+}
