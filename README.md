@@ -3,9 +3,15 @@
 Sends a Telegram card for each below-market studio for sale in Arjan, JVC and JVT, Dubai.
 It runs on GitHub Actions twice a day, so your laptop doesn't need to be on.
 
-Listings come from Bayut. Each run:
-1. **Hard filters:** drops off-plan units, listings older than 60 days, and anything over AED 500K.
-   Buildings completed before 2016 are dropped too.
+Listings come from the **Bayut API on RapidAPI**
+([uae-real-estate3 by happyendpoint](https://rapidapi.com/happyendpoint/api/uae-real-estate3)),
+because bayut.com blocks GitHub's servers. The free plan allows 900 requests a month. Each run
+makes one search across all three areas, newest first, and stops paging at the listing-age
+cutoff, so it typically uses 2–5 requests.
+
+Each run:
+1. **Hard filters:** drops off-plan units, listings older than **20 days**, and anything over
+   AED 500K. Buildings completed before 2016 are dropped too.
 2. **Scores** every remaining listing against `buildings.json`, the curated building table.
 3. **Sends one card** per new listing. A listing is sent again only if its price drops.
 
@@ -20,7 +26,7 @@ Listings come from Bayut. Each run:
 | 🕒 Listed | days since posted, plus tenanted or vacant and the rent |
 | 💵 Yield | gross / net after service charge. **Great** ≥8% / 6.5%, **Good** ≥7% / 5.5% (the target), **Fair** ≥6% / 4.5%, **Poor** below that |
 | 🕌 Mosque | nearest mosque and walking minutes (for info, never filters) |
-| ⚠️ Flags | count and list: no permit number, maintenance complaints, occupancy <90%, unit <350 sq ft, service charge >AED 18/sq ft, hotel apartment, older building, building not in the table |
+| ⚠️ Flags | count and list: maintenance complaints, occupancy <90%, unit <350 sq ft, service charge >AED 18/sq ft, hotel apartment, older building, building not in the table. The API doesn't provide permit numbers, so that flag is off (`flag_missing_permit` in `config.json`). |
 
 Only Great, Good and Fair deals get a card, plus listings with no sales data on file yet,
 marked unverified. You can change this in `config.json` → `notify`.
@@ -29,25 +35,32 @@ marked unverified. You can change this in `config.json` → `notify`.
 1. **Create a Telegram bot:** message @BotFather, send `/newbot` and copy the token.
 2. **Get your chat ID:** send your bot any message, then open
    `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy `chat.id`.
-3. **Push to GitHub and add the repository secrets** (Settings → Secrets and variables → Actions):
-   `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. `SCRAPER_PROXY` is optional.
-4. **Set workflow permissions to read and write** (Settings → Actions → General → Workflow
+3. **Get a RapidAPI key:** sign up at rapidapi.com, open the
+   [uae-real-estate3 API](https://rapidapi.com/happyendpoint/api/uae-real-estate3),
+   subscribe to the free **Basic** plan, and copy your `X-RapidAPI-Key`.
+4. **Add the repository secrets** (Settings → Secrets and variables → Actions):
+   `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` and `RAPIDAPI_KEY`.
+5. **Set workflow permissions to read and write** (Settings → Actions → General → Workflow
    permissions). The workflow commits `deal_state.json` after each run; without write access,
    the same listings get sent again.
-5. **Test:** Actions → *Studio Deals Telegram Notifier* → Run workflow. Or run it locally:
+6. **Test:** Actions → *Studio Deals Telegram Notifier* → Run workflow. Or run it locally:
    ```
+   python3 -m venv .venv && source .venv/bin/activate
    pip install -r requirements.txt
-   cp .env.example .env          # fill in your token and chat id
-   python notifier.py test       # offline, sample listings, prints cards
-   python notifier.py send --dry-run   # live scrape, prints cards, sends nothing
-   python notifier.py send       # live scrape, sends to Telegram
+   cp .env.example .env              # fill in your keys
+   python notifier.py test           # offline, sample listings, prints cards
+   python notifier.py probe          # checks the API key, prints location IDs and one raw listing
+   python notifier.py send --dry-run # live data, prints cards, sends nothing
+   python notifier.py send           # live data, sends to Telegram
    ```
+   After the first `probe`, copy the three location IDs it prints into `config.json`
+   (`areas[].location_id`). That saves 3 requests per run.
 
 ## Files
 | File | What it is |
 |---|---|
-| `notifier.py` | the scraper, scoring and Telegram sender |
-| `config.json` | areas, price cap, 60-day rule, bucket thresholds, notification options |
+| `notifier.py` | API client, scoring and Telegram sender |
+| `config.json` | API host, areas, price cap, 20-day rule, bucket thresholds, notification options |
 | `buildings.json` | building table: sales comps, rent, service charge, developer tier, reviews, occupancy, mosque |
 | `deal_state.json` | listings already sent and their last price; listings unseen for 60 days are forgotten |
 | `sample_listings.json` | test data for `python notifier.py test` |
@@ -57,7 +70,9 @@ A weekly Claude scheduled task refreshes the building table on the *Studio build
 page. When it changes, you get a phone notification. Copy the JSON from that page into
 `buildings.json` and commit it.
 
-## Known risk
-Bayut may block GitHub's servers or change its page layout. If a run can't read any listings,
-the bot sends a 🚨 message to Telegram instead of going quiet. If that keeps happening,
-add a scraping proxy URL as the `SCRAPER_PROXY` secret.
+## When something goes wrong
+The bot sends a 🚨 message to Telegram instead of going quiet. Common causes:
+- **`RAPIDAPI_KEY secret is missing` / HTTP 401 or 403:** the key is wrong, or you haven't subscribed to the plan.
+- **HTTP 429:** the monthly quota is used up. Run once a day instead, or upgrade the plan.
+- **0 listings, or listings without dates:** the API's response format changed. Run
+  `python notifier.py probe` and check the raw listing it prints.

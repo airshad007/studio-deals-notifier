@@ -1,22 +1,42 @@
 {
+  "api": {
+    "host": "uae-real-estate3.p.rapidapi.com",
+    "max_pages": 10,
+    "monthly_budget": 800,
+    "warn_remaining": 100,
+    "_note": "Bayut API on RapidAPI (happyendpoint). Free plan hard limit: 900 requests/month. Runs pause at monthly_budget; location IDs are looked up once and saved in deal_state.json."
+  },
   "areas": [
     {
       "name": "Arjan",
-      "bayut_slug": "arjan"
+      "location_query": "Arjan",
+      "aliases": [
+        "Arjan"
+      ],
+      "location_id": null
     },
     {
       "name": "JVC",
-      "bayut_slug": "jumeirah-village-circle-jvc"
+      "location_query": "Jumeirah Village Circle",
+      "aliases": [
+        "Jumeirah Village Circle",
+        "JVC"
+      ],
+      "location_id": null
     },
     {
       "name": "JVT",
-      "bayut_slug": "jumeirah-village-triangle-jvt"
+      "location_query": "Jumeirah Village Triangle",
+      "aliases": [
+        "Jumeirah Village Triangle",
+        "JVT"
+      ],
+      "location_id": null
     }
   ],
-  "max_pages": 8,
   "filters": {
     "price_max": 500000,
-    "max_listing_age_days": 60,
+    "max_listing_age_days": 20,
     "min_completion_year": 2019,
     "hide_before_year": 2016
   },
@@ -43,7 +63,8 @@
     "warnings": {
       "min_occupancy_pct": 90,
       "small_unit_sqft": 350,
-      "max_service_charge_psf": 18
+      "max_service_charge_psf": 18,
+      "flag_missing_permit": false
     }
   },
   "notify": {

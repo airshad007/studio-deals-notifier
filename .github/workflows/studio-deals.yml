@@ -22,11 +22,11 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: Scrape, score and send deal cards
+      - name: Fetch, score and send deal cards
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          SCRAPER_PROXY: ${{ secrets.SCRAPER_PROXY }}   # optional
+          RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
         run: python notifier.py send
       - name: Commit deal state
         run: |
