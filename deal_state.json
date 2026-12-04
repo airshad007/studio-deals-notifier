@@ -1,8 +1,344 @@
 {
  "_meta": {
   "location_ids": {},
+  "search_path": "/search-properties",
   "usage": {
-   "2026-12": 0
+   "2026-12": 5
   }
+ },
+ "id:173337306": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "id:174187323": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 499999.0
+ },
+ "id:174661346": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 420000.0
+ },
+ "id:175128414": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 470000.0
+ },
+ "id:175129370": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "id:176042100": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "id:176059394": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 484999.0
+ },
+ "id:176059645": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 463500.0
+ },
+ "id:176059924": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 485000.0
+ },
+ "id:176060189": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 473000.0
+ },
+ "id:176060340": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 465000.0
+ },
+ "id:176473972": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 470000.0
+ },
+ "id:176485293": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 440000.0
+ },
+ "id:177371832": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 475000.0
+ },
+ "id:177797100": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "id:177797119": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 440000.0
+ },
+ "id:178709993": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "id:178730096": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "id:179170642": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 420000.0
+ },
+ "id:179178888": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "id:180070494": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "id:180491133": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 499999.0
+ },
+ "id:180501732": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "id:180505769": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 485000.0
+ },
+ "id:180505809": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 480000.0
+ },
+ "id:180507924": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 449990.0
+ },
+ "id:180932979": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "id:180933190": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 495000.0
+ },
+ "id:180963560": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "id:181521934": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "id:182034359": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 480000.0
+ },
+ "id:182490998": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "id:182493360": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "id:182506221": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 495000.0
+ },
+ "id:182517577": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "unit:aljawhararesidences|392": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "unit:aljawhararesidences|434": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 470000.0
+ },
+ "unit:almanaratower|448": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 470000.0
+ },
+ "unit:burjsabah|298": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 463500.0
+ },
+ "unit:burjsabah|310": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 473000.0
+ },
+ "unit:burjsabah|311": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 485000.0
+ },
+ "unit:diamondviews1|381": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "unit:diamondviews2|374": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 449990.0
+ },
+ "unit:fivejumeirahvillage|483": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "unit:florence1|505": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 484999.0
+ },
+ "unit:gardenia1|510": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "unit:hanoversquare|400": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 420000.0
+ },
+ "unit:hanoversquare|406": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "unit:hanoversquare|407": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "unit:hanoversquare|437": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "unit:hanoversquare|448": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "unit:hanoversquare|451": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 440000.0
+ },
+ "unit:hanoversquare|452": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 450000.0
+ },
+ "unit:hanoversquare|456": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 440000.0
+ },
+ "unit:livinggarden2|513": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 499999.0
+ },
+ "unit:magnolia1|539": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 475000.0
+ },
+ "unit:maple1|485": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 480000.0
+ },
+ "unit:mayresidence5|495": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "unit:orchidearesidence|410": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "unit:plazzoresidence|413": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 490000.0
+ },
+ "unit:sirajtower|415": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 495000.0
+ },
+ "unit:thecommunity|271": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 460000.0
+ },
+ "unit:thecommunity|297": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 495000.0
+ },
+ "unit:thecommunity|310": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 480000.0
+ },
+ "unit:thecommunity|317": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 500000.0
+ },
+ "unit:thecommunity|326": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 485000.0
+ },
+ "unit:theoneatjumeirahvillagecircle|324": {
+  "first_sent": "2026-12-04",
+  "last_seen": "2026-12-04",
+  "price": 499999.0
  }
 }
