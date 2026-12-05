@@ -2,7 +2,7 @@ name: Studio Deals Telegram Notifier
 
 on:
   schedule:
-    - cron: "17 5,15 * * *"   # 09:17 and 19:17 Dubai time (UTC+4)
+    - cron: "17 5 * * *"   # once a day, 09:17 Dubai time (UTC+4); the free API plan is small
   workflow_dispatch:
     inputs:
       mode:

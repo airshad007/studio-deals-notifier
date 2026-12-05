@@ -10,17 +10,18 @@
       "/autocomplete",
       "/uae-re-autocomplete"
     ],
-    "max_pages": 5,
-    "monthly_budget": 800,
-    "warn_remaining": 100,
-    "_note": "UAE Real Estate API on RapidAPI (happyendpoint). platform: 'propertyfinder' (search by area name) or 'other' (Bayut-style, needs location IDs, looked up once). Free plan hard limit 900 requests/month; runs pause at monthly_budget.",
+    "max_pages": 2,
+    "monthly_budget": 180,
+    "warn_remaining": 40,
+    "_note": "UAE Real Estate API on RapidAPI (happyendpoint). The free plan is small (~200 requests/month): one run a day uses ~3 requests (one search per area) plus ~6 a week for sales/rent data, about 120/month. Runs pause at monthly_budget or when the plan has <= reserve_requests left.",
     "transaction_paths": [
       "/get-transactions",
       "/uae-re-get-transactions",
       "/uae-re-transactions"
     ],
-    "txn_max_pages": 3,
-    "market_refresh_days": 7
+    "txn_max_pages": 1,
+    "market_refresh_days": 7,
+    "reserve_requests": 10
   },
   "areas": [
     {

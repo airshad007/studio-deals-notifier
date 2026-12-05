@@ -361,7 +361,7 @@ def refresh_market(cfg: dict, meta: dict, now: datetime, budget_left: int) -> st
     sales: dict[str, list] = {}
     rents: dict[str, list] = {}
     for area in cfg["areas"]:
-        for kind, bucket in (("sale", sales), ("rent", rents)):
+        for kind, bucket in (("sale", sales), ("rental", rents)):
             try:
                 rows = _txn_rows(cfg, meta, area, kind)
             except ApiError as ex:
@@ -639,13 +639,18 @@ def main():
                 l = _hit_to_listing(h, cfg, area["name"])
                 print(f"parsed: {l.building or '?'} | AED {l.price:,.0f} | {l.size_sqft} sq ft"
                       f" | status={l.completion_status or '?'} | listed={l.created_at} | {l.url}")
-        for kind in ("sale", "rent"):
+        for kind in ("sale", "rental"):
             try:
                 rows = _txn_rows(dict(cfg, api=dict(cfg["api"], txn_max_pages=1)), meta, area, kind)
             except ApiError as ex:
                 print(f"transactions ({kind}): {ex}")
                 continue
             print(f"\ntransactions ({kind}) path: {meta.get('transaction_path')}, rows on page 1: {len(rows)}")
+            if not rows:
+                raw = api_get(cfg, meta["transaction_path"], {
+                    "platform": cfg["api"]["platform"], "transaction_type": kind,
+                    "location": area["location"], "time_period": "1y", "page": 1})
+                print("raw response:", json.dumps(raw, ensure_ascii=False)[:1500])
             if rows:
                 print("first raw row:\n" + json.dumps(rows[0], indent=1, ensure_ascii=False)[:3000])
                 for t in rows[:8]:
@@ -674,9 +679,13 @@ def main():
         usage = meta.setdefault("usage", {})
         usage = {m: n for m, n in usage.items() if m >= (now.replace(day=1).strftime("%Y-%m"))}
         meta["usage"] = usage
-        budget = cfg["api"].get("monthly_budget", 800)
+        budget = cfg["api"].get("monthly_budget", 180)
         used = usage.get(month, 0)
         problem = None
+        last_left = meta.get("plan_remaining", {})
+        reserve = cfg["api"].get("reserve_requests", 10)
+        if last_left.get("month") == month and last_left.get("left", reserve + 1) <= reserve:
+            used = max(used, budget)          # plan itself nearly used up: treat as budget reached
         if used >= budget:
             if meta.get("budget_alert") != month:
                 problem = (f"Monthly API budget reached ({used}/{budget} requests). "
@@ -706,6 +715,8 @@ def main():
                 meta["budget_alert"] = month
                 problem += " Pausing until next month."
             left = API_USAGE["remaining"]
+            if left is not None:
+                meta["plan_remaining"] = {"month": month, "left": left}
             usage_line = (f" API: {usage[month]} requests used this month"
                           + (f", {left} left on plan" if left is not None else "") + ".")
             warn_at = cfg["api"].get("warn_remaining", 100)

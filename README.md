@@ -1,16 +1,13 @@
 # Studio Deals Telegram Notifier
 
 Sends a Telegram card for each below-market studio for sale in Arjan, JVC and JVT, Dubai.
-It runs on GitHub Actions twice a day, so your laptop doesn't need to be on.
+It runs on GitHub Actions once a day (09:17 Dubai time), so your laptop doesn't need to be on.
 
 Listings come from the **UAE Real Estate API on RapidAPI**
 ([uae-real-estate-api by Happy Endpoint](https://rapidapi.com/happyendpoint/api/uae-real-estate-api)),
 because the property sites block GitHub's servers. It uses Property Finder data by default
 (`"platform": "propertyfinder"` in `config.json`; `"other"` switches to the alternative source).
-The free Basic plan allows 900 requests a month. Each run makes one search per area (3 requests),
-newest first, and only pages further if the 20-day window doesn't fit on one page. That's about
-180 requests a month at two runs a day. The bot pauses itself at 800 and warns you when fewer
-than 100 remain.
+The free Basic plan is small (about 200 requests a month; check your plan on RapidAPI). Each daily run makes one search per area (3 requests), plus about 6 a week for sales and rent data, so roughly 120 a month. The bot pauses itself at 180 (`api.monthly_budget`) or when the plan has 10 or fewer left, and warns you when fewer than 40 remain.
 
 Each run:
 1. **Hard filters:** drops off-plan units, listings older than **20 days**, and anything over
