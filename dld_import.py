@@ -25,10 +25,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SQM_TO_SQFT = 10.7639
-AREAS = {  # DLD area names -> the bot's area names
+AREAS = {  # DLD area names -> the bot's area names (transactions use community names,
+           # the project register uses official district names)
     "ARJAN": "Arjan",
     "JUMEIRAH VILLAGE CIRCLE": "JVC",
     "JUMEIRAH VILLAGE TRIANGLE": "JVT",
+    "AL BARSHA SOUTH THIRD": "Arjan",
+    "AL BARSHA SOUTH FOURTH": "JVC",
+    "AL BARSHA SOUTH FIFTH": "JVT",
 }
 READY_SALES = {"Sale", "Delayed Sell", "Sale On Payment Plan"}   # resales of completed units
 RECENT_MONTHS = 6     # prefer the last 6 months...
@@ -63,7 +67,7 @@ def _date(s: str) -> datetime | None:
 
 
 def _area(name: str) -> str:
-    return AREAS.get((name or "").strip().upper(), "")
+    return AREAS.get((name or "").strip().upper().replace("BARSHAA", "BARSHA"), "")
 
 
 def read_transactions(path: str, sales: dict, handover: dict) -> tuple[int, datetime | None]:
@@ -107,6 +111,38 @@ def read_transactions(path: str, sales: dict, handover: dict) -> tuple[int, date
     return kept, newest
 
 
+def read_rents(path: str, rents: dict) -> int:
+    """Registered rent contracts (Ejari). Bedrooms are usually blank, so studios are told
+    apart by size later, using each building's studio size from the sales data."""
+    kept = 0
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for r in csv.DictReader(f):
+            area = _area(r.get("AREA_EN"))
+            project = (r.get("PROJECT_EN") or "").strip()
+            if not area or not project:
+                continue
+            sub = (r.get("PROP_SUB_TYPE_EN") or "").strip().lower()
+            if r.get("PROP_TYPE_EN") != "Unit" or sub not in ("flat", "studio"):
+                continue
+            if (r.get("TOTAL_PROPERTIES") or "1").strip() not in ("", "1"):
+                continue                                  # one contract covering many units
+            rooms = (r.get("ROOMS") or "").strip()
+            try:
+                annual = float(r.get("ANNUAL_AMOUNT") or r.get("CONTRACT_AMOUNT") or 0)
+                sqm = float(r.get("ACTUAL_AREA") or 0)
+            except ValueError:
+                continue
+            when = _date(r.get("REGISTRATION_DATE", "")) or _date(r.get("START_DATE", ""))
+            if annual < 15000 or annual > 400000 or sqm <= 0 or not when:
+                continue
+            rents.setdefault((area, project), []).append({
+                "d": when, "rent": annual, "sqft": sqm * SQM_TO_SQFT,
+                "studio": True if sub == "studio" or rooms in ("0", "Studio") else
+                          False if rooms not in ("",) else None})
+            kept += 1
+    return kept
+
+
 def read_projects(path: str, info: dict) -> int:
     n = 0
     with open(path, encoding="utf-8-sig", newline="") as f:
@@ -125,7 +161,7 @@ def read_projects(path: str, info: dict) -> int:
                 "completion_year": done.year if done else None,
                 "planned_end_year": end.year if end else None,
                 "percent_complete": pct,
-                "units": _col(r, "totalunits", "units", "noofunits"),
+                "units": _col(r, "cntunit", "totalunits", "units", "noofunits"),
                 "master_project": _col(r, "masterprojecten", "masterproject"),
                 "source": "DLD project register",
             }
@@ -136,6 +172,7 @@ def read_projects(path: str, info: dict) -> int:
 
 def main(paths: list[str]) -> None:
     sales: dict = {}
+    rents: dict = {}
     handover: dict = {}
     info: dict = {}
     newest = None
@@ -146,6 +183,9 @@ def main(paths: list[str]) -> None:
             kept, nd = read_transactions(p, sales, handover)
             newest = max(filter(None, [newest, nd]), default=None)
             print(f"{Path(p).name}: transactions, {kept:,} ready studio sales in Arjan/JVC/JVT")
+        elif {"registrationdate", "annualamount"} <= header:
+            n = read_rents(path=p, rents=rents)
+            print(f"{Path(p).name}: rent contracts, {n:,} flat contracts in Arjan/JVC/JVT")
         elif any("project" in h for h in header) and any("developer" in h for h in header):
             n = read_projects(p, info)
             print(f"{Path(p).name}: project register, {n:,} projects")
@@ -177,6 +217,29 @@ def main(paths: list[str]) -> None:
                 "hotel": sum(x["hotel"] for x in pick) > len(pick) / 2,
             }
 
+    # Studio rents: contracts marked studio, or (bedrooms blank) within +/-15% of the
+    # building's studio size from sales data (or 300-480 sq ft when there are no sales).
+    studio_size = {}
+    for area, projs in comps.items():
+        for proj, rec in projs.items():
+            studio_size[(area, proj)] = rec.get("median_sqft")
+    rent_out = old.get("rents", {}) if not rents else {}
+    for (area, project), lst in rents.items():
+        ref = studio_size.get((area, project))
+        lo, hi = (ref * 0.85, ref * 1.15) if ref else (300, 480)
+        pick = [x for x in lst if x["studio"] is True or (x["studio"] is None and lo <= x["sqft"] <= hi)]
+        if len(pick) < 3:
+            continue
+        ds = sorted(x["d"] for x in pick)
+        rent_out.setdefault(area, {})[project] = {
+            "rent": round(statistics.median(x["rent"] for x in pick), -2),
+            "n": len(pick),
+            "from": ds[0].strftime("%Y-%m"),
+            "to": ds[-1].strftime("%Y-%m"),
+            "median_sqft": round(statistics.median(x["sqft"] for x in pick)),
+            "size_basis": "sales studio size" if ref else "300-480 sq ft",
+        }
+
     buildings = old.get("buildings", {})
     # Recent handovers seen in the transactions file (off-plan AND ready sales in the same file).
     for (area, project), h in handover.items():
@@ -198,10 +261,12 @@ def main(paths: list[str]) -> None:
                 "buildings: completion year / developer from the DLD project register, or a "
                 "recent-handover estimate from the transactions file.",
         "projects": comps,
+        "rents": rent_out,
         "buildings": buildings,
     }
     dest.write_text(json.dumps(result, indent=1, ensure_ascii=False, sort_keys=True, default=str))
     print(f"Wrote {dest.name}: {sum(len(v) for v in comps.values())} buildings with sales figures, "
+          f"{sum(len(v) for v in rent_out.values())} with studio rents, "
           f"{sum(len(v) for v in buildings.values())} with completion info.")
 
 

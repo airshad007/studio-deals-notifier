@@ -102,12 +102,18 @@ Download from [dubailand.gov.ae → Open Data → Real Estate Data](https://duba
 (each tab has a captcha and a **Download as CSV** button):
 - **Transactions:** last 12 months, Sales. Gives each building's median studio sale price per
   sq ft, and spots buildings handed over recently.
-- **Project:** Area = Arjan, Jumeirah Village Circle, Jumeirah Village Triangle, a wide date
-  range. Gives each project's developer, status and completion date.
+- **Rents:** last 6–12 months, Residential, the same three districts. Gives each building's
+  typical studio rent from registered contracts (studios are recognised by size, since DLD
+  usually leaves bedrooms blank), which the yield uses.
+- **Project:** Status = Finished, From Date = 2019-01-01, To Date = today. DLD lists areas by
+  district name: Arjan = **Al Barsha South Third**, JVC = **Al Barsha South Fourth**,
+  JVT = **Al Barsha South Fifth** (one at a time, or leave Area empty for all of Dubai).
+  Gives each project's developer and official completion date, so cards show the build year
+  and developer tier for new buildings.
 
 Then run, on your Mac (no setup needed):
 ```
-python3 dld_import.py ~/Downloads/transactions-*.csv ~/Downloads/projects-*.csv
+python3 dld_import.py ~/Downloads/transactions-*.csv ~/Downloads/rents-*.csv ~/Downloads/projects-*.csv
 git add dld_comps.json && git commit -m "DLD data" && git push
 ```
 `dld_comps.json` is small; the CSVs stay out of the repo (`*.csv` is in `.gitignore`).

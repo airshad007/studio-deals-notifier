@@ -3,53 +3,134 @@
   "Arjan": {
    "48 PARKSIDE": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "TABEER REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "392"
    },
    "ARBOR VIEW": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "E L P D DEVELOPERS L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "361"
    },
    "Aura Central": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "AURA INFINITE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "193"
    },
    "ELEVATE by Prescott": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "PRESCOTT REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "451"
    },
    "Gharbi I Residences": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "RABDAN REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "350"
+   },
+   "JOYA DORADO RESIDENCE": {
+    "completion_year": 2026,
+    "developer": "GREEN YARD PROPERTES DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "422"
    },
    "MARQUIS ELEGANCE": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "MARQUIS CIRCLE REAL ESTATE DEVELOPER L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "285"
    },
    "Marquis Galleria": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "MARQUIS HOME DEVELOPER L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "254"
    },
    "NAS3": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "RABDAN REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "588"
    }
   },
   "JVC": {
    "AB CAVALIER": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "AB DEVELOPERS L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "379"
+   },
+   "AL SERH RESIDENCES 11 BY ASAK REAL ESTATE DEVELOPMENT": {
+    "completion_year": 2026,
+    "developer": "ASAK REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "271"
+   },
+   "AVANT GARDE RESIDENCES BY SKYLINE": {
+    "completion_year": 2026,
+    "developer": "SKYLINE BUILDERS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "400"
    },
    "Ashton Park Residences": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "MIRFA IBC DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "201"
    },
    "Beverly Residence 2": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "H M B HOMES REAL ESTATE DEVELOPMENT",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "220"
    },
    "Binghatti Apex": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "Binghatti Developers FZE",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1230"
    },
    "Binghatti Aurora": {
     "completion_year": 2026,
@@ -57,7 +138,12 @@
    },
    "Binghatti Grove": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "Binghatti Developers FZE",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1065"
    },
    "Binghatti Phoenix": {
     "completion_year": 2026,
@@ -65,39 +151,94 @@
    },
    "Cubix Residences": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "QUBE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "208"
    },
    "Elegance by Chaimaa Holding": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "DEVAL REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "279"
    },
    "Elitz By Danube": {
     "completion_year": 2026,
     "source": "first ready sale after off-plan sales (transactions)"
    },
+   "GARDENIA1 & 2": {
+    "completion_year": 2026,
+    "developer": "MEMON INVESTMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2023,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "202"
+   },
    "HELVETIA RESIDENCES": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "D H G PROPERTY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "969"
    },
    "LUCKY ROYALE RESIDENCE": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "LUCKY AEON REAL ESTATE DEVELOPMENT",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "328"
+   },
+   "Le Parc Homes": {
+    "completion_year": 2026,
+    "developer": "KBW REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
    },
    "MARWA HOMES III": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "NEW WORLD DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
    },
    "NEVA RESIDENCES": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "TIGER PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1020"
    },
    "OLIVO PARK RESIDENCES BY EVERA": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "EVERA REAL ESTATE DEVELOPMENT CO. L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "284"
    },
    "PARK LANE 2 BY HEILBRONN": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "HEILBRONN PROPERTIES DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "183"
    },
    "Pearl House II By Imtiaz": {
     "completion_year": 2026,
@@ -105,11 +246,30 @@
    },
    "Pearl House III by Imtiaz": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "IMTIAZ GHD REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "356"
    },
    "RA1N Residence": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "OBJECT ONE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "323"
+   },
+   "Rise Residences": {
+    "completion_year": 2026,
+    "developer": "S AND S REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "360"
    },
    "Rose Gold Residences by Zee Development": {
     "completion_year": 2026,
@@ -117,35 +277,94 @@
    },
    "SAMANA MIAMI": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "SAMANA SI HOLDING LIMITED DUBAI BRANCH",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "204"
+   },
+   "STONEHENGE RESIDENCES": {
+    "completion_year": 2026,
+    "developer": "SEGREX DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "321"
    },
    "STONEHENGE RESIDENCES 2": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "SEGREX DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "321"
    },
    "Serenz by Danube": {
     "completion_year": 2026,
     "source": "first ready sale after off-plan sales (transactions)"
    },
+   "Skyhills II by HRE": {
+    "completion_year": 2026,
+    "developer": "HRE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "560"
+   },
    "THE HAVEN GARDEN": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "METRICAL REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "415"
    },
    "The Residence By Prestige One": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "PRESTIGE ONE LUXURY REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "219"
+   },
+   "The Veranda Collection 1": {
+    "completion_year": 2026,
+    "developer": "PACIFIQUE GLOBAL PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
    },
    "The Veranda Collection 2": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "PACIFIQUE GLOBAL PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
    },
    "V1TER Residence": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "OBJECT ONE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "395"
    },
    "VITALITY RESIDENCE": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "SEGREX DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "357"
    },
    "Westwood Grande by Imtiaz": {
     "completion_year": 2026,
@@ -153,33 +372,1410 @@
    }
   },
   "JVT": {
+   "ALTAI TOWER": {
+    "completion_year": 2026,
+    "developer": "TIGER PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "538"
+   },
    "BELMONT RESIDENCES": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "ELLINGTON PROPERTIES DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "156"
    },
    "ELBRUS TOWER": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "TIGER PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "608"
    },
    "FH Residency": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "FORUM REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "667"
    },
    "LILIUM TOWER": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "TIGER PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "608"
    },
    "Milestone Residences": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "AXIOM PRIME REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "116"
    },
    "Seslia Tower": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "TIGER PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "845"
    },
    "THE VYNE RESIDENCES": {
     "completion_year": 2026,
-    "source": "first ready sale after off-plan sales (transactions)"
+    "developer": "METRICAL REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "583"
+   }
+  },
+  "other": {
+   "11 Hills Park": {
+    "completion_year": 2026,
+    "developer": "TOWNX REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1302"
+   },
+   "399 Hills Park B": {
+    "completion_year": 2026,
+    "developer": "NATIONAL PROPERTIES OWNED BY NATIONAL BONDS CORPORATION SOLE PROPRIETORSHIP PSC SOLE PROPRIETORSHIP L.L.C",
+    "master_project": "Hills Park",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "543"
+   },
+   "4B Living": {
+    "completion_year": 2026,
+    "developer": "H S E REALTY REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "151"
+   },
+   "AARK RESIDENCES": {
+    "completion_year": 2026,
+    "developer": "AARK DEVELOPERS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "200"
+   },
+   "ALBA": {
+    "completion_year": 2026,
+    "developer": "AMAYA PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "42"
+   },
+   "AMETHYST BY SIROYA": {
+    "completion_year": 2026,
+    "developer": "SIROYA VENTURES REALTY L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "106"
+   },
+   "ARAS HEIGHTS": {
+    "completion_year": 2026,
+    "developer": "A R A S REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2023,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "146"
+   },
+   "AURA ELEGANCE": {
+    "completion_year": 2026,
+    "developer": "AURA INFINITE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "269"
+   },
+   "AVA AT PALM JUMEIRAH BY OMNIYAT": {
+    "completion_year": 2026,
+    "developer": "AVA RESIDENCES REAL ESTATE DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "86"
+   },
+   "AVENUE RESIDENCE 6": {
+    "completion_year": 2026,
+    "developer": "NABNI REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "241"
+   },
+   "AZIZI RIVIERA 69": {
+    "completion_year": 2025,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "352"
+   },
+   "Address Hillcrest": {
+    "completion_year": 2025,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Alaya": {
+    "developer": "MAJID AL FUTTAIM TILAL AL GHAF PHASE A L.L.C",
+    "percent_complete": "95",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Arabian Ranches lll - Anya": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Arabian Ranches lll - Anya 2": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Arabian Ranches lll - May": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Arabian Ranches lll - Raya": {
+    "completion_year": 2025,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Azizi Central": {
+    "completion_year": 2026,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "257"
+   },
+   "Azizi Riviera 55": {
+    "completion_year": 2026,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "393"
+   },
+   "Azizi Riviera 56": {
+    "completion_year": 2026,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "242"
+   },
+   "Azizi riviera 58": {
+    "completion_year": 2026,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "226"
+   },
+   "BEACH WALK RESIDENCES 1": {
+    "completion_year": 2026,
+    "developer": "IMTIAZ REAL ESTATE INVESTMENT & DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "164"
+   },
+   "BEACH WALK RESIDENCES 3 BY IMTIAZ": {
+    "completion_year": 2026,
+    "developer": "IMTIAZ REAL ESTATE INVESTMENT & DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "171"
+   },
+   "Beach Walk Residences 2": {
+    "completion_year": 2026,
+    "developer": "IMTIAZ GHD REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "131"
+   },
+   "Beachgate by Address": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "648"
+   },
+   "Binghatti Ghost": {
+    "completion_year": 2026,
+    "developer": "Binghatti Developers FZE",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1654"
+   },
+   "Binghatti Ivory": {
+    "completion_year": 2026,
+    "developer": "Binghatti Developers FZE",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "683"
+   },
+   "Binghatti Pinnacle": {
+    "completion_year": 2026,
+    "developer": "Binghatti Developers FZE",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "405"
+   },
+   "CELIA HEIGHTS": {
+    "completion_year": 2026,
+    "developer": "ABOU EID REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "406"
+   },
+   "CONDOR GOLF LINKS 18": {
+    "completion_year": 2026,
+    "developer": "CONDOR GOLF LINKS 18 REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "523"
+   },
+   "Castleton": {
+    "completion_year": 2026,
+    "developer": "CITYWALK RESIDENTIAL 1 L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "509"
+   },
+   "Celia gardens": {
+    "completion_year": 2026,
+    "developer": "ABOU EID REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "123"
+   },
+   "Celine By Vision": {
+    "completion_year": 2026,
+    "developer": "CLEAR VISION REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "213"
+   },
+   "Century": {
+    "completion_year": 2026,
+    "developer": "A M B S REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "460"
+   },
+   "Club Drive": {
+    "completion_year": 2026,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1141"
+   },
+   "Coral by Vision": {
+    "completion_year": 2026,
+    "developer": "CLEAR VISION REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "172"
+   },
+   "Creek Beach - Canopy - Moor": {
+    "completion_year": 2025,
+    "developer": "DUBAI CREEK HARBOUR L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "6343"
+   },
+   "Creek Beach - Savanna-Cedar-Mangrove": {
+    "completion_year": 2025,
+    "developer": "DUBAI CREEK HARBOUR L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "6343"
+   },
+   "Creek Palace": {
+    "completion_year": 2026,
+    "developer": "THE LAGOONS PHASE ONE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "783"
+   },
+   "Cresswell Residences": {
+    "completion_year": 2026,
+    "developer": "ABDULWAHED FAQEEH PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "166"
+   },
+   "DAMAC HILLS (2) - VERONA": {
+    "completion_year": 2026,
+    "developer": "FRONT LINE INVESTMENT MANAGEMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC HILLS - CAVALLI ESTATES": {
+    "completion_year": 2026,
+    "developer": "DAMAC CRESCENT PROPERTIES",
+    "percent_complete": "3200",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - COSTA BRAVA (1)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - COSTA BRAVA (2)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - MALTA (1)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "3300",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - MALTA (2)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - PORTOFINO": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - SANTORINI (2)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DAMAC LAGOONS - SANTORINI (3)": {
+    "completion_year": 2026,
+    "developer": "ISLAND OASIS PROPERTIES",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "DEANSGATE by ADE": {
+    "completion_year": 2026,
+    "developer": "A D E PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "176"
+   },
+   "DGM Vision": {
+    "completion_year": 2026,
+    "developer": "D G M VISION HOUSE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "187"
+   },
+   "Divine Residencia": {
+    "completion_year": 2026,
+    "developer": "TAKMEEL REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "139"
+   },
+   "ELEGANCE TOWER": {
+    "completion_year": 2026,
+    "developer": "PATHFINDER PROPERTY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "604"
+   },
+   "ELLINGTON HOUSE II": {
+    "completion_year": 2026,
+    "developer": "EH 2 DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "356"
+   },
+   "ELLINGTON HOUSE III": {
+    "completion_year": 2026,
+    "developer": "EH 3 DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "248"
+   },
+   "EOME": {
+    "completion_year": 2026,
+    "developer": "BLUE HAVEN REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "99"
+   },
+   "EQUITI HOME": {
+    "completion_year": 2026,
+    "developer": "B N H REAL ESTATE DEVELOPER",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "898"
+   },
+   "EQUITI TOWER": {
+    "completion_year": 2026,
+    "developer": "B N H REAL ESTATE DEVELOPER",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "180"
+   },
+   "EXQUISITE LIVING RESIDENCES": {
+    "completion_year": 2026,
+    "developer": "ZUARI INFRAWORLD S J M PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "582"
+   },
+   "Elaya": {
+    "completion_year": 2026,
+    "developer": "NSHAMA PROPERTIES OWNED BY NSHMI DEVELOPMENT ONE PERSON COMPANY L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "341"
+   },
+   "Elvira": {
+    "completion_year": 2026,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2139"
+   },
+   "Elysian Mansions": {
+    "completion_year": 2026,
+    "developer": "MAJID AL FUTTAIM TILAL AL GHAF PHASE A L.L.C",
+    "percent_complete": "3595.02",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "ACTIVE",
+    "units": "0"
+   },
+   "Erin": {
+    "completion_year": 2026,
+    "developer": "CITYWALK RESIDENTIAL 1 L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "460"
+   },
+   "Fern": {
+    "completion_year": 2026,
+    "developer": "CITYWALK RESIDENTIAL 1 L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "509"
+   },
+   "Golf Grand": {
+    "completion_year": 2026,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "720"
+   },
+   "Golf Heights": {
+    "completion_year": 2026,
+    "developer": "EMAAR PROPERTIES (P.J.S.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "668"
+   },
+   "Golf Residences by Fortimo": {
+    "completion_year": 2026,
+    "developer": "FORTIMO REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "431"
+   },
+   "Golf Vista Heights": {
+    "completion_year": 2026,
+    "developer": "LONDON GATE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "433"
+   },
+   "HAVEN LIVING": {
+    "completion_year": 2026,
+    "developer": "METAC PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "126"
+   },
+   "Hills Park": {
+    "completion_year": 2025,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "959"
+   },
+   "JANNAT": {
+    "completion_year": 2026,
+    "developer": "DEYAAR DEVELOPMENT (P.J.S.C)",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "5302"
+   },
+   "Jebel Ali Village": {
+    "completion_year": 2026,
+    "developer": "JEBEL ALI VILLAGE (L.L.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Jebel Ali Village Townhouses - Phase 2": {
+    "completion_year": 2026,
+    "developer": "JEBEL ALI VILLAGE (L.L.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Jebel Ali Village Townhouses - Phase 3": {
+    "completion_year": 2026,
+    "developer": "JEBEL ALI VILLAGE (L.L.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Jebel Ali Village Townhouses- Phase 1": {
+    "completion_year": 2026,
+    "developer": "JEBEL ALI VILLAGE (L.L.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Jomana": {
+    "completion_year": 2026,
+    "developer": "JUMEIRAH HILLS DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "772"
+   },
+   "KORO ONE": {
+    "completion_year": 2026,
+    "developer": "KORO REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "317"
+   },
+   "Kaya": {
+    "completion_year": 2026,
+    "developer": "NSHAMA PROPERTIES OWNED BY NSHMI DEVELOPMENT ONE PERSON COMPANY L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "356"
+   },
+   "LUCE": {
+    "completion_year": 2026,
+    "developer": "TARAF DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "171"
+   },
+   "Lamaa": {
+    "completion_year": 2026,
+    "developer": "JUMEIRAH HILLS DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "840"
+   },
+   "Laurel": {
+    "completion_year": 2026,
+    "developer": "CITYWALK RESIDENTIAL 1 L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "497"
+   },
+   "Lime Gardens": {
+    "completion_year": 2025,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "654"
+   },
+   "MAG 330": {
+    "completion_year": 2026,
+    "developer": "MAG PROPERTY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1368"
+   },
+   "MOONSA Residences": {
+    "completion_year": 2026,
+    "developer": "DUGASTA PROPERTIES DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "206"
+   },
+   "Marina Living": {
+    "completion_year": 2026,
+    "developer": "CONTINENTAL INVESTMENTS LMD L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "415"
+   },
+   "Mohammed Bin Rashid Al Maktoum City, District 11- Opal Gardens": {
+    "completion_year": 2026,
+    "developer": "CRYSTAL THREE L.L.C-FZ",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 3": {
+    "completion_year": 2025,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 4": {
+    "completion_year": 2026,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 5": {
+    "completion_year": 2026,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 6": {
+    "completion_year": 2026,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 7": {
+    "completion_year": 2026,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Mudon Al Ranim 8": {
+    "completion_year": 2026,
+    "developer": "MUDON BTS REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Nad Al Sheba Gardens Phase 3": {
+    "completion_year": 2026,
+    "developer": "AL QUDRA ESTATES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "ORA": {
+    "completion_year": 2026,
+    "developer": "NSHAMA PROPERTIES OWNED BY NSHMI DEVELOPMENT ONE PERSON COMPANY L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "333"
+   },
+   "Orra The Embankment": {
+    "completion_year": 2026,
+    "developer": "ORRA REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2023,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1479"
+   },
+   "PG ONE AT AL FURJAN": {
+    "completion_year": 2026,
+    "developer": "PG PROPERTIES DEVELOPMENT DMCC",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "281"
+   },
+   "PORT DE LA MER - LE SOLEIL": {
+    "completion_year": 2026,
+    "developer": "PDLM RESIDENTIAL L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "562"
+   },
+   "Park Horizon": {
+    "completion_year": 2025,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "282.9794",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "676"
+   },
+   "Park Views Residences B": {
+    "completion_year": 2026,
+    "developer": "PARK 1 L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1168"
+   },
+   "Parkside Views": {
+    "completion_year": 2026,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "960"
+   },
+   "Peninsula Four": {
+    "completion_year": 2026,
+    "developer": "SELECT GLOBAL DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2561"
+   },
+   "Peninsula Two": {
+    "completion_year": 2026,
+    "developer": "SELECT GLOBAL DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1024"
+   },
+   "Regalia": {
+    "completion_year": 2026,
+    "developer": "DEYAAR DEVELOPMENT (P.J.S.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1940"
+   },
+   "Royal Regency": {
+    "completion_year": 2025,
+    "developer": "ALSEEB REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "371"
+   },
+   "Rukan 3": {
+    "completion_year": 2026,
+    "developer": "CONTINENTAL INVESTMENTS LMD L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2022,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "SERENIA LIVING": {
+    "completion_year": 2026,
+    "developer": "PALMA HOMES REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "844"
+   },
+   "SPORTS VIEW RESIDENCE BY AL HELAL AL ZAHABY": {
+    "completion_year": 2026,
+    "developer": "AL HELAL AL ZAHABY REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "261"
+   },
+   "Samana Santorini": {
+    "completion_year": 2026,
+    "developer": "SAMANA INTERNATIONAL REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "318"
+   },
+   "Silver Park Residency": {
+    "completion_year": 2026,
+    "developer": "MANJOTHI REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "159"
+   },
+   "Six Senses Residences The Palm, Dubai": {
+    "completion_year": 2026,
+    "developer": "SELECT GLOBAL DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "772"
+   },
+   "Skyhills I by HRE": {
+    "completion_year": 2026,
+    "developer": "HRE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2319"
+   },
+   "Sobha Hartland - Crest Grande": {
+    "completion_year": 2026,
+    "developer": "SOBHA L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2364"
+   },
+   "Sobha Hartland Waves Opulence": {
+    "completion_year": 2026,
+    "developer": "SOBHA L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "871"
+   },
+   "Society House Downtown Dubai": {
+    "completion_year": 2026,
+    "developer": "DIGO REAL ESTATE DEVELOPMENT (BR OF INVEST GROUP OVERSEAS (L L C) )",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "933"
+   },
+   "Solcasa Residence": {
+    "completion_year": 2026,
+    "developer": "MATRIX REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "152"
+   },
+   "South Bay 1": {
+    "completion_year": 2026,
+    "developer": "DUBAI SOUTH PROPERTIES DWC LLC",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "South Living": {
+    "completion_year": 2026,
+    "developer": "DUBAI SOUTH PROPERTIES DWC LLC",
+    "percent_complete": "100",
+    "planned_end_year": 2020,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "699"
+   },
+   "South Park Residences 2 By Wellington": {
+    "completion_year": 2026,
+    "developer": "WELLINGTON ELITE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2028,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "South Park Residences By Wellington": {
+    "completion_year": 2026,
+    "developer": "WELLINGTON ELITE REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Starlight Park": {
+    "completion_year": 2026,
+    "developer": "A & B UNICORN REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "385"
+   },
+   "Sunridge": {
+    "completion_year": 2026,
+    "developer": "MINA RASHID PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "292"
+   },
+   "Sunrise Living at Jumeirah Park": {
+    "completion_year": 2026,
+    "developer": "SUNRISE VALLEY L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "TALIA RESIDENCES": {
+    "completion_year": 2026,
+    "developer": "DEYAAR DEVELOPMENT (P.J.S.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "368"
+   },
+   "THE FIELDS AT D11 - MBRMC": {
+    "completion_year": 2026,
+    "developer": "G&CO Real Estate Development LLC - FZ",
+    "percent_complete": "100",
+    "planned_end_year": 2023,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "THE MAYFAIR": {
+    "completion_year": 2026,
+    "developer": "NSHAMA PROPERTIES OWNED BY NSHMI DEVELOPMENT ONE PERSON COMPANY L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "532"
+   },
+   "THE RESIDENCE | Burj Khalifa": {
+    "completion_year": 2026,
+    "developer": "EMAAR PROPERTIES (P.J.S.C)",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "4460"
+   },
+   "THE S TOWER": {
+    "completion_year": 2026,
+    "developer": "SOBHA L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "696"
+   },
+   "TRIA BY DEYAAR": {
+    "completion_year": 2026,
+    "developer": "DEYAAR BAY REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "1676"
+   },
+   "TULIP OASIS 10": {
+    "completion_year": 2026,
+    "developer": "A M E REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "309"
+   },
+   "The Cove ll": {
+    "completion_year": 2026,
+    "developer": "THE LAGOONS PHASE ONE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2683"
+   },
+   "The EDGE": {
+    "completion_year": 2026,
+    "developer": "SELECT GLOBAL DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "2094"
+   },
+   "The Harmony": {
+    "completion_year": 2026,
+    "developer": "AL MIZAN HARMONY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "237"
+   },
+   "The Roof Residence": {
+    "completion_year": 2026,
+    "developer": "SOBOH REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "174"
+   },
+   "The Spark by Esnaad": {
+    "completion_year": 2026,
+    "developer": "ESNAAD REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "100"
+   },
+   "The Valley - Elora": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "The Valley - Farm Gardens": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "The Valley - Lillia": {
+    "completion_year": 2026,
+    "developer": "EMAAR DEVELOPMENT P.J.S.C.",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "0"
+   },
+   "Thyme": {
+    "completion_year": 2026,
+    "developer": "CITYWALK RESIDENTIAL 1 L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "335"
+   },
+   "Trafford Residence": {
+    "completion_year": 2026,
+    "developer": "DEVIATE FOR REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "89"
+   },
+   "VOLANTE 2": {
+    "completion_year": 2025,
+    "developer": "VOLANTE REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "337"
+   },
+   "VYB": {
+    "completion_year": 2026,
+    "developer": "GINCO PROPERTIES L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "363"
+   },
+   "Valores Residences": {
+    "completion_year": 2026,
+    "developer": "VALORES PROPERTY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "250"
+   },
+   "Varazze Tower": {
+    "completion_year": 2026,
+    "developer": "OLGANA REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2024,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "242"
+   },
+   "Vida Residences Dubai Hills Estate": {
+    "completion_year": 2026,
+    "developer": "DUBAI HILLS ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "533"
+   },
+   "Viera Residences": {
+    "completion_year": 2026,
+    "developer": "VANTAGE VENTURES REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "291"
+   },
+   "Vista by Prestige One": {
+    "completion_year": 2026,
+    "developer": "PRESTIGE ONE LUXURY REAL ESTATE L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "302"
+   },
+   "Volna By Kasco": {
+    "completion_year": 2026,
+    "developer": "KASCO REAL ESTATE DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "141"
+   },
+   "WAHA LIVING by AL YAKKA": {
+    "completion_year": 2026,
+    "developer": "ALYAKKA DEVELOPERS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2025,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "158"
+   },
+   "Weybridge Gardens": {
+    "completion_year": 2026,
+    "developer": "LEOS DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "378"
+   },
+   "ZaZEN Ivy": {
+    "completion_year": 2026,
+    "developer": "ZAZEN PROPERTY DEVELOPMENT L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2026,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "196"
+   },
+   "ِِAzizi Riviera 60": {
+    "completion_year": 2026,
+    "developer": "AZIZI DEVELOPMENTS L.L.C",
+    "percent_complete": "100",
+    "planned_end_year": 2027,
+    "source": "DLD project register",
+    "status": "FINISHED",
+    "units": "87"
    }
   }
  },
@@ -1406,6 +3002,1694 @@
     "median_sqft": 319,
     "n": 15,
     "psf": 3443,
+    "to": "2026-11"
+   }
+  }
+ },
+ "rents": {
+  "Arjan": {
+   "ARBOR VIEW": {
+    "from": "2026-06",
+    "median_sqft": 452,
+    "n": 10,
+    "rent": 55000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "Avelon Boulevard": {
+    "from": "2026-06",
+    "median_sqft": 434,
+    "n": 33,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "BELLAGIO": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 43,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "BEVERLY BOULEVARD": {
+    "from": "2026-06",
+    "median_sqft": 398,
+    "n": 75,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "BUCEPHALUS": {
+    "from": "2026-06",
+    "median_sqft": 415,
+    "n": 32,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "BURJ VIEW RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 465,
+    "n": 18,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "COOPET": {
+    "from": "2026-06",
+    "median_sqft": 412,
+    "n": 25,
+    "rent": 47000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "D7": {
+    "from": "2026-06",
+    "median_sqft": 465,
+    "n": 15,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "ELEVATE by Prescott": {
+    "from": "2026-06",
+    "median_sqft": 420,
+    "n": 77,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "ELZ Residence": {
+    "from": "2026-06",
+    "median_sqft": 393,
+    "n": 90,
+    "rent": 40800.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Floarea Residence": {
+    "from": "2026-06",
+    "median_sqft": 411,
+    "n": 40,
+    "rent": 54400.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "GENESIS": {
+    "from": "2026-07",
+    "median_sqft": 466,
+    "n": 7,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Gharbi I Residences": {
+    "from": "2026-11",
+    "median_sqft": 447,
+    "n": 4,
+    "rent": 49000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "Jewelz Residence": {
+    "from": "2026-06",
+    "median_sqft": 422,
+    "n": 145,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Joya Blanca Residences": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 52,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "LA FONTANA DI TREVI": {
+    "from": "2026-07",
+    "median_sqft": 348,
+    "n": 3,
+    "rent": 31700.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "LEGACY BY SUNRISE": {
+    "from": "2026-06",
+    "median_sqft": 392,
+    "n": 27,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "LINCOLN PARK": {
+    "from": "2026-06",
+    "median_sqft": 484,
+    "n": 44,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "LINCOLN PARK ( NORTH SIDE)": {
+    "from": "2026-06",
+    "median_sqft": 607,
+    "n": 63,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "LINCOLN PARK (SHEFFIELD)": {
+    "from": "2026-06",
+    "median_sqft": 496,
+    "n": 63,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "LINCOLN PARK(WEST SIDE & LINCOLN PARK - B)": {
+    "from": "2026-06",
+    "median_sqft": 457,
+    "n": 37,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "MIRACLZ TOWER": {
+    "from": "2026-06",
+    "median_sqft": 404,
+    "n": 171,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "NAS3": {
+    "from": "2026-06",
+    "median_sqft": 431,
+    "n": 102,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "ORION BUILDING": {
+    "from": "2026-10",
+    "median_sqft": 439,
+    "n": 4,
+    "rent": 38500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Oxford Gardens": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 43,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "PLATINUM 1": {
+    "from": "2026-06",
+    "median_sqft": 425,
+    "n": 112,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Prime Gardens": {
+    "from": "2026-06",
+    "median_sqft": 412,
+    "n": 25,
+    "rent": 47000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Q Gardens Boutique Residences": {
+    "from": "2026-07",
+    "median_sqft": 492,
+    "n": 4,
+    "rent": 49600.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Resortz Residence": {
+    "from": "2026-06",
+    "median_sqft": 450,
+    "n": 125,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SAMANA HILLS": {
+    "from": "2026-06",
+    "median_sqft": 355,
+    "n": 36,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "SAMANA PARK VIEWS": {
+    "from": "2026-06",
+    "median_sqft": 355,
+    "n": 24,
+    "rent": 40500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SIRAJ TOWER": {
+    "from": "2026-06",
+    "median_sqft": 415,
+    "n": 82,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SKYZ By Danube": {
+    "from": "2026-06",
+    "median_sqft": 355,
+    "n": 128,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SUNRISE LEGEND": {
+    "from": "2026-06",
+    "median_sqft": 420,
+    "n": 16,
+    "rent": 46000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Samana Green": {
+    "from": "2026-06",
+    "median_sqft": 425,
+    "n": 38,
+    "rent": 41500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "THE WINGS": {
+    "from": "2026-06",
+    "median_sqft": 457,
+    "n": 44,
+    "rent": 35700.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "TORINO BY ORO24": {
+    "from": "2026-06",
+    "median_sqft": 366,
+    "n": 105,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "UNIESTATE SUPREME RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 444,
+    "n": 49,
+    "rent": 49300.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "VINCITORE PALACIO": {
+    "from": "2026-06",
+    "median_sqft": 478,
+    "n": 47,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Vincitore Benessere": {
+    "from": "2026-06",
+    "median_sqft": 377,
+    "n": 36,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Vincitore Boulevard": {
+    "from": "2026-06",
+    "median_sqft": 480,
+    "n": 73,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   }
+  },
+  "JVC": {
+   "AB CAVALIER": {
+    "from": "2026-06",
+    "median_sqft": 483,
+    "n": 40,
+    "rent": 49200.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "AL SERH RESIDENCES 11 BY ASAK REAL ESTATE DEVELOPMENT": {
+    "from": "2026-06",
+    "median_sqft": 431,
+    "n": 14,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "ALEF NOON RESIDENCE": {
+    "from": "2026-08",
+    "median_sqft": 452,
+    "n": 4,
+    "rent": 48500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "AMF RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 463,
+    "n": 13,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "AMF TOWER1": {
+    "from": "2026-06",
+    "median_sqft": 463,
+    "n": 13,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "ARIA": {
+    "from": "2026-07",
+    "median_sqft": 433,
+    "n": 12,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "ARIANA PARK": {
+    "from": "2026-06",
+    "median_sqft": 420,
+    "n": 8,
+    "rent": 59200.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "AROOJ PALACE": {
+    "from": "2026-06",
+    "median_sqft": 427,
+    "n": 19,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "AURA by Grovy": {
+    "from": "2026-06",
+    "median_sqft": 385,
+    "n": 7,
+    "rent": 44000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "AVANOS": {
+    "from": "2026-06",
+    "median_sqft": 463,
+    "n": 17,
+    "rent": 48000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "AVANT GARDE RESIDENCES BY SKYLINE": {
+    "from": "2026-11",
+    "median_sqft": 398,
+    "n": 5,
+    "rent": 55000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Ashton Park Residences": {
+    "from": "2026-06",
+    "median_sqft": 408,
+    "n": 32,
+    "rent": 47000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Aurion Residence": {
+    "from": "2026-06",
+    "median_sqft": 383,
+    "n": 4,
+    "rent": 43000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "BELGRAVIA HEIGHTS I": {
+    "from": "2026-06",
+    "median_sqft": 778,
+    "n": 22,
+    "rent": 70000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "BELGRAVIA HEIGHTS II": {
+    "from": "2026-06",
+    "median_sqft": 420,
+    "n": 4,
+    "rent": 50500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-08"
+   },
+   "BELGRAVIA SQUARE": {
+    "from": "2026-06",
+    "median_sqft": 474,
+    "n": 8,
+    "rent": 55000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "BLOOM HEIGHTS": {
+    "from": "2026-06",
+    "median_sqft": 397,
+    "n": 116,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "BOTANICA": {
+    "from": "2026-06",
+    "median_sqft": 484,
+    "n": 21,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Belgravia 2": {
+    "from": "2026-06",
+    "median_sqft": 495,
+    "n": 10,
+    "rent": 52000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Beverly Residence": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 29,
+    "rent": 45600.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Beverly Residence 2": {
+    "from": "2026-07",
+    "median_sqft": 409,
+    "n": 28,
+    "rent": 53000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Binghatti Amber": {
+    "from": "2026-06",
+    "median_sqft": 458,
+    "n": 16,
+    "rent": 49000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Binghatti Apex": {
+    "from": "2026-06",
+    "median_sqft": 428,
+    "n": 134,
+    "rent": 46000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Binghatti Aurora": {
+    "from": "2026-06",
+    "median_sqft": 380,
+    "n": 32,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Binghatti Azure": {
+    "from": "2026-06",
+    "median_sqft": 367,
+    "n": 162,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Binghatti Gardenia": {
+    "from": "2026-06",
+    "median_sqft": 324,
+    "n": 23,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Binghatti House": {
+    "from": "2026-06",
+    "median_sqft": 312,
+    "n": 22,
+    "rent": 43500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Binghatti Lavender": {
+    "from": "2026-06",
+    "median_sqft": 369,
+    "n": 10,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Binghatti Phoenix": {
+    "from": "2026-06",
+    "median_sqft": 420,
+    "n": 34,
+    "rent": 51000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Binghatti Tulip": {
+    "from": "2026-06",
+    "median_sqft": 303,
+    "n": 10,
+    "rent": 43600.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Bloom Towers": {
+    "from": "2026-06",
+    "median_sqft": 377,
+    "n": 146,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "CADI4": {
+    "from": "2026-06",
+    "median_sqft": 455,
+    "n": 14,
+    "rent": 55000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "CADI5": {
+    "from": "2026-06",
+    "median_sqft": 458,
+    "n": 29,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "CANAL VIEWS": {
+    "from": "2026-06",
+    "median_sqft": 397,
+    "n": 117,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "CHAIMAA PREMIERE": {
+    "from": "2026-06",
+    "median_sqft": 539,
+    "n": 18,
+    "rent": 44500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "CONCEPT 7 RESIDENCES": {
+    "from": "2026-07",
+    "median_sqft": 399,
+    "n": 11,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-09"
+   },
+   "CONDOR CLASSIC": {
+    "from": "2026-07",
+    "median_sqft": 495,
+    "n": 16,
+    "rent": 47500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "CRYSTAL RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 447,
+    "n": 10,
+    "rent": 44100.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Chaimaa Avenue": {
+    "from": "2026-09",
+    "median_sqft": 447,
+    "n": 4,
+    "rent": 49500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "Chaimaa Avenue 2": {
+    "from": "2026-09",
+    "median_sqft": 461,
+    "n": 3,
+    "rent": 47700.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Cubix Residences": {
+    "from": "2026-07",
+    "median_sqft": 395,
+    "n": 6,
+    "rent": 47000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "DAR AL JAWHARA": {
+    "from": "2026-06",
+    "median_sqft": 463,
+    "n": 13,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "DEZIRE RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 386,
+    "n": 16,
+    "rent": 43000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "DIAMOND VIEWS 1": {
+    "from": "2026-06",
+    "median_sqft": 484,
+    "n": 13,
+    "rent": 37000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "DIAMOND VIEWS 2": {
+    "from": "2026-07",
+    "median_sqft": 420,
+    "n": 28,
+    "rent": 38400.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "DIAMOND VIEWS 3": {
+    "from": "2026-06",
+    "median_sqft": 439,
+    "n": 5,
+    "rent": 41000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "DUNES MARIGOLD": {
+    "from": "2026-07",
+    "median_sqft": 390,
+    "n": 3,
+    "rent": 38000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "DUNES TOWER": {
+    "from": "2026-06",
+    "median_sqft": 467,
+    "n": 14,
+    "rent": 43500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "Dawn by Binghatti": {
+    "from": "2026-06",
+    "median_sqft": 458,
+    "n": 29,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Dune Residency Dubai": {
+    "from": "2026-07",
+    "median_sqft": 525,
+    "n": 5,
+    "rent": 54000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "Dusk by Binghatti": {
+    "from": "2026-06",
+    "median_sqft": 470,
+    "n": 24,
+    "rent": 54900.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "EATON PLACE": {
+    "from": "2026-07",
+    "median_sqft": 392,
+    "n": 3,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "ELYSEE II by PANTHEON": {
+    "from": "2026-06",
+    "median_sqft": 395,
+    "n": 63,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "EMIRATES GARDEN 1 (LAVENDER - GARDENIA - ROSE)": {
+    "from": "2026-06",
+    "median_sqft": 470,
+    "n": 3,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-09"
+   },
+   "EMIRATES GARDEN 2 (MAPLE- MAGNOLA - MULBERRY)": {
+    "from": "2026-06",
+    "median_sqft": 485,
+    "n": 24,
+    "rent": 40200.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "EMIRATES GARDEN I - GARDENIA": {
+    "from": "2026-06",
+    "median_sqft": 506,
+    "n": 35,
+    "rent": 38000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "EMIRATES GARDEN I - ROSE 1": {
+    "from": "2026-06",
+    "median_sqft": 517,
+    "n": 27,
+    "rent": 38000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "EMIRATES GARDEN II - MAGNOLIA": {
+    "from": "2026-06",
+    "median_sqft": 506,
+    "n": 36,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "EMIRATES GARDEN II - MAPLE": {
+    "from": "2026-06",
+    "median_sqft": 533,
+    "n": 32,
+    "rent": 39000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Elegance by Chaimaa Holding": {
+    "from": "2026-07",
+    "median_sqft": 439,
+    "n": 3,
+    "rent": 53000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "Elysee III by Pantheon": {
+    "from": "2026-06",
+    "median_sqft": 398,
+    "n": 101,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Empire Residence": {
+    "from": "2026-06",
+    "median_sqft": 375,
+    "n": 10,
+    "rent": 49000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "FARAS 2": {
+    "from": "2026-06",
+    "median_sqft": 430,
+    "n": 53,
+    "rent": 46000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "FORTUNATO": {
+    "from": "2026-07",
+    "median_sqft": 447,
+    "n": 6,
+    "rent": 42000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "GARDENIA 3": {
+    "from": "2026-06",
+    "median_sqft": 385,
+    "n": 7,
+    "rent": 44000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "GHALIA": {
+    "from": "2026-06",
+    "median_sqft": 439,
+    "n": 202,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "GIARADINO ROTONDO RESIDENCE": {
+    "from": "2026-09",
+    "median_sqft": 447,
+    "n": 4,
+    "rent": 49500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "GREEN COURT": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 32,
+    "rent": 46200.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "H Three By Aurora": {
+    "from": "2026-06",
+    "median_sqft": 435,
+    "n": 16,
+    "rent": 55000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "HAMENI": {
+    "from": "2026-06",
+    "median_sqft": 614,
+    "n": 38,
+    "rent": 59300.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "HAMILTON HOUSE": {
+    "from": "2026-07",
+    "median_sqft": 388,
+    "n": 4,
+    "rent": 49000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "HANOVER SQUARE": {
+    "from": "2026-06",
+    "median_sqft": 407,
+    "n": 79,
+    "rent": 38000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "HARRINGTON HOUSE": {
+    "from": "2026-06",
+    "median_sqft": 382,
+    "n": 7,
+    "rent": 47000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Hadley Heights": {
+    "from": "2026-08",
+    "median_sqft": 455,
+    "n": 6,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "JOURI-3": {
+    "from": "2026-06",
+    "median_sqft": 367,
+    "n": 162,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "KNIGHT BRIDGE COURT & KENSNGTON MANOR": {
+    "from": "2026-06",
+    "median_sqft": 382,
+    "n": 54,
+    "rent": 36000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "LAWNSI": {
+    "from": "2026-06",
+    "median_sqft": 484,
+    "n": 9,
+    "rent": 56000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "LAWNSV": {
+    "from": "2026-06",
+    "median_sqft": 395,
+    "n": 63,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "LE GRAND CHATEAU": {
+    "from": "2026-06",
+    "median_sqft": 492,
+    "n": 9,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "LOCI Residences": {
+    "from": "2026-06",
+    "median_sqft": 493,
+    "n": 22,
+    "rent": 55000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "LOLENA": {
+    "from": "2026-07",
+    "median_sqft": 456,
+    "n": 4,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "LUCKY RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 417,
+    "n": 6,
+    "rent": 49300.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "LUMINA VISTA RESIDENCES": {
+    "from": "2026-07",
+    "median_sqft": 441,
+    "n": 5,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "Laya Mansion": {
+    "from": "2026-06",
+    "median_sqft": 410,
+    "n": 60,
+    "rent": 42500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Living Garden II": {
+    "from": "2026-06",
+    "median_sqft": 366,
+    "n": 11,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Luma21": {
+    "from": "2026-06",
+    "median_sqft": 441,
+    "n": 81,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Luma22": {
+    "from": "2026-06",
+    "median_sqft": 458,
+    "n": 98,
+    "rent": 52000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "MANHATTAN": {
+    "from": "2026-06",
+    "median_sqft": 419,
+    "n": 8,
+    "rent": 40100.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "MASAAR RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 511,
+    "n": 14,
+    "rent": 39000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "MAY RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 422,
+    "n": 29,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "MAYFIELD GARDENS": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 23,
+    "rent": 56000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "Marwa Heights": {
+    "from": "2026-06",
+    "median_sqft": 390,
+    "n": 7,
+    "rent": 44000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "Mass Residence": {
+    "from": "2026-08",
+    "median_sqft": 463,
+    "n": 4,
+    "rent": 53800.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "NEVA RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 524,
+    "n": 33,
+    "rent": 53000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "NOORA RESIDENCE 1": {
+    "from": "2026-06",
+    "median_sqft": 398,
+    "n": 23,
+    "rent": 36000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Nicholas Residence": {
+    "from": "2026-07",
+    "median_sqft": 483,
+    "n": 3,
+    "rent": 53000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "O 2": {
+    "from": "2026-06",
+    "median_sqft": 457,
+    "n": 25,
+    "rent": 39000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "OAKLEY SQUARE RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 506,
+    "n": 33,
+    "rent": 55000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "OXFORD BOULEVARD": {
+    "from": "2026-06",
+    "median_sqft": 397,
+    "n": 34,
+    "rent": 50400.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "OXFORD RESIDENCE 2": {
+    "from": "2026-06",
+    "median_sqft": 388,
+    "n": 30,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "OXFORD TERRACES 2": {
+    "from": "2026-06",
+    "median_sqft": 436,
+    "n": 12,
+    "rent": 65000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Oxford 212": {
+    "from": "2026-06",
+    "median_sqft": 388,
+    "n": 38,
+    "rent": 54500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Oxford Residence": {
+    "from": "2026-06",
+    "median_sqft": 410,
+    "n": 10,
+    "rent": 39000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Oxford Terraces": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 19,
+    "rent": 54000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "PANTHEON ELYSEE": {
+    "from": "2026-06",
+    "median_sqft": 430,
+    "n": 54,
+    "rent": 46500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "PARK CORNER": {
+    "from": "2026-07",
+    "median_sqft": 408,
+    "n": 3,
+    "rent": 35000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "PARK SQUARE": {
+    "from": "2026-06",
+    "median_sqft": 431,
+    "n": 14,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "PARK VIEW TOWER": {
+    "from": "2026-06",
+    "median_sqft": 472,
+    "n": 48,
+    "rent": 47600.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "PLATINUM RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 476,
+    "n": 28,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "PLAZA RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 31,
+    "rent": 38000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "PLAZZO HEIGHTS": {
+    "from": "2026-06",
+    "median_sqft": 417,
+    "n": 24,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "PULSE SMART RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 474,
+    "n": 10,
+    "rent": 47500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Park Vista": {
+    "from": "2026-06",
+    "median_sqft": 373,
+    "n": 10,
+    "rent": 48000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "Pearl House I by Imtiaz": {
+    "from": "2026-07",
+    "median_sqft": 409,
+    "n": 29,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Pearl House II By Imtiaz": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 27,
+    "rent": 52000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Pearl House III by Imtiaz": {
+    "from": "2026-07",
+    "median_sqft": 383,
+    "n": 35,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "REEF RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 515,
+    "n": 77,
+    "rent": 43000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "REGINA": {
+    "from": "2026-06",
+    "median_sqft": 397,
+    "n": 87,
+    "rent": 43000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "ROMEO& JULIET TOWER": {
+    "from": "2026-06",
+    "median_sqft": 472,
+    "n": 48,
+    "rent": 47600.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "ROXANA RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 423,
+    "n": 37,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "ROYALE GARDEN RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 398,
+    "n": 102,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "Rise Residences": {
+    "from": "2026-06",
+    "median_sqft": 415,
+    "n": 14,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SANDOVAL GARDENS": {
+    "from": "2026-06",
+    "median_sqft": 816,
+    "n": 16,
+    "rent": 63500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "SERENA RESEDENCE": {
+    "from": "2026-06",
+    "median_sqft": 369,
+    "n": 15,
+    "rent": 31000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "SERENITY LAKES 5": {
+    "from": "2026-06",
+    "median_sqft": 382,
+    "n": 15,
+    "rent": 44000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SHAMAL RESIDENCES 2": {
+    "from": "2026-06",
+    "median_sqft": 517,
+    "n": 37,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SHAMAL WAVES": {
+    "from": "2026-07",
+    "median_sqft": 619,
+    "n": 8,
+    "rent": 46500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "SIGNATURE LIVINGS": {
+    "from": "2026-06",
+    "median_sqft": 399,
+    "n": 84,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "SIROYA GARDENS": {
+    "from": "2026-06",
+    "median_sqft": 515,
+    "n": 16,
+    "rent": 46000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "SOBHA DAFFODIL": {
+    "from": "2026-09",
+    "median_sqft": 463,
+    "n": 4,
+    "rent": 39000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "SORAYA TOWER1": {
+    "from": "2026-06",
+    "median_sqft": 415,
+    "n": 14,
+    "rent": 45000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "STONEHENGE RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 441,
+    "n": 19,
+    "rent": 60000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-10"
+   },
+   "STONEHENGE RESIDENCES 2": {
+    "from": "2026-06",
+    "median_sqft": 452,
+    "n": 14,
+    "rent": 47900.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "SUNRISE 2": {
+    "from": "2026-06",
+    "median_sqft": 425,
+    "n": 72,
+    "rent": 48000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "SUNSET GARDENS B": {
+    "from": "2026-06",
+    "median_sqft": 458,
+    "n": 95,
+    "rent": 51500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "THE CONCOURSE": {
+    "from": "2026-06",
+    "median_sqft": 439,
+    "n": 202,
+    "rent": 42000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "THE CONCOURSE 2": {
+    "from": "2026-06",
+    "median_sqft": 436,
+    "n": 60,
+    "rent": 40000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "THE HAVEN RESIDENCES": {
+    "from": "2026-06",
+    "median_sqft": 366,
+    "n": 7,
+    "rent": 41000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "THE SQUARE": {
+    "from": "2026-06",
+    "median_sqft": 402,
+    "n": 43,
+    "rent": 39900.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "THE VYBE": {
+    "from": "2026-06",
+    "median_sqft": 499,
+    "n": 22,
+    "rent": 52000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "TOWER 108": {
+    "from": "2026-06",
+    "median_sqft": 438,
+    "n": 59,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "TUSCAN RESIDENCE 1": {
+    "from": "2026-06",
+    "median_sqft": 541,
+    "n": 22,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "TUSCAN RESIDENCES 2 - PALIMIRO": {
+    "from": "2026-06",
+    "median_sqft": 432,
+    "n": 8,
+    "rent": 41900.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "TUSCAN RESIDENCES1 - AREZZO": {
+    "from": "2026-06",
+    "median_sqft": 537,
+    "n": 42,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "The Autograph": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 46,
+    "rent": 50500.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "The Residence By Prestige One": {
+    "from": "2026-06",
+    "median_sqft": 471,
+    "n": 22,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Uniestate Prime Tower": {
+    "from": "2026-06",
+    "median_sqft": 466,
+    "n": 16,
+    "rent": 42900.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Westwood Grande II By Imtiaz": {
+    "from": "2026-06",
+    "median_sqft": 441,
+    "n": 40,
+    "rent": 51000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Westwood Grande by Imtiaz": {
+    "from": "2026-06",
+    "median_sqft": 431,
+    "n": 18,
+    "rent": 54000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "ZAREEN RESIDENCE 1": {
+    "from": "2026-07",
+    "median_sqft": 390,
+    "n": 3,
+    "rent": 38000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "ZAREEN RESIDENCE 2": {
+    "from": "2026-07",
+    "median_sqft": 392,
+    "n": 3,
+    "rent": 50000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "ZAREEN RESIDENCE 3": {
+    "from": "2026-07",
+    "median_sqft": 507,
+    "n": 4,
+    "rent": 42500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "joya verde residences dubai": {
+    "from": "2026-06",
+    "median_sqft": 438,
+    "n": 12,
+    "rent": 41500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   }
+  },
+  "JVT": {
+   "AL JAWHARA TOWER": {
+    "from": "2026-06",
+    "median_sqft": 457,
+    "n": 142,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "AL MANARAH TOWER": {
+    "from": "2026-06",
+    "median_sqft": 431,
+    "n": 31,
+    "rent": 40000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Bali Residences": {
+    "from": "2026-06",
+    "median_sqft": 409,
+    "n": 17,
+    "rent": 47000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "CLOUD Tower": {
+    "from": "2026-06",
+    "median_sqft": 388,
+    "n": 26,
+    "rent": 48000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "EDMONTON ELM": {
+    "from": "2026-07",
+    "median_sqft": 587,
+    "n": 4,
+    "rent": 49000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "ELBRUS TOWER": {
+    "from": "2026-10",
+    "median_sqft": 377,
+    "n": 14,
+    "rent": 45000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "Emerald Vision Tower": {
+    "from": "2026-06",
+    "median_sqft": 421,
+    "n": 6,
+    "rent": 49000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "FAIRWAY HEIGHTS MURFIELD & HOYLAKE (A)": {
+    "from": "2026-06",
+    "median_sqft": 421,
+    "n": 6,
+    "rent": 49000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-11"
+   },
+   "FH Residency": {
+    "from": "2026-10",
+    "median_sqft": 615,
+    "n": 11,
+    "rent": 60000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "GREEN PARK": {
+    "from": "2026-07",
+    "median_sqft": 732,
+    "n": 5,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "IMPERIAL RESIDENCE": {
+    "from": "2026-07",
+    "median_sqft": 445,
+    "n": 6,
+    "rent": 41500.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-10"
+   },
+   "NOURBAY1": {
+    "from": "2026-09",
+    "median_sqft": 388,
+    "n": 35,
+    "rent": 46000.0,
+    "size_basis": "300-480 sq ft",
+    "to": "2026-12"
+   },
+   "PLAZZO RESIDENCE": {
+    "from": "2026-06",
+    "median_sqft": 482,
+    "n": 21,
+    "rent": 42000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-11"
+   },
+   "Seslia Tower": {
+    "from": "2026-09",
+    "median_sqft": 388,
+    "n": 35,
+    "rent": 46000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "TERHAB HOTEL & TOWERS AT JUMEIRAH VILLAGE TRIANGLE": {
+    "from": "2026-06",
+    "median_sqft": 367,
+    "n": 105,
+    "rent": 50000.0,
+    "size_basis": "sales studio size",
+    "to": "2026-12"
+   },
+   "THE IVY": {
+    "from": "2026-07",
+    "median_sqft": 431,
+    "n": 10,
+    "rent": 46500.0,
+    "size_basis": "300-480 sq ft",
     "to": "2026-11"
    }
   }

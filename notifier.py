@@ -535,8 +535,22 @@ def bucket_yield(gross: float, net: float, t: dict) -> str:
     return "poor"
 
 
+def find_building(name: str, area: str, buildings: list[dict]) -> dict | None:
+    """Building-table entry for a listing: exact/contained name first, then the same
+    word-based matching used for DLD names ("Jewelz by Danube" -> "Jewelz Residence")."""
+    b = match_building(name, buildings)
+    if b:
+        return b
+    pool: dict = {}
+    for x in buildings:
+        for alias in [x["name"], *x.get("aliases", [])]:
+            pool.setdefault(x.get("area") or "_", {})[alias] = {"_entry": x}
+    hit = dld_lookup({"projects": pool}, area, name)
+    return hit[1]["_entry"] if hit else None
+
+
 def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> Card:
-    b = match_building(l.building, cfg["buildings"])
+    b = find_building(l.building, l.area, cfg["buildings"])
     c = Card(listing=l, bldg=b)
     market = market or {}
     names = [l.building] + ([b["name"], *b.get("aliases", [])] if b else [])
@@ -561,6 +575,13 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
     psf = l.price / l.size_sqft if l.size_sqft else None
     auto = market_lookup(market.get("sale_psf", {}), l.building) or (
         market_lookup(market.get("sale_psf", {}), b["name"]) if b else None)
+    # Developer tier from the name, when the building table doesn't give one.
+    if c.bldg and c.bldg.get("developer") and not c.bldg.get("developer_tier"):
+        dev = c.bldg["developer"].lower()
+        for tier, keys in (cfg.get("developer_tiers") or {}).items():
+            if tier.isdigit() and any(k in dev for k in keys):
+                c.bldg = dict(c.bldg, developer_tier=int(tier))
+                break
     if dld_hit:
         proj, rec = dld_hit
         c.comp_psf = rec["psf"]
@@ -580,8 +601,11 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
     # Yield: stated rent > live Ejari rents > building table; service charge from table or estimate.
     auto_rent = market_lookup(market.get("rent", {}), l.building) or (
         market_lookup(market.get("rent", {}), b["name"]) if b else None)
-    rent = l.stated_rent or (auto_rent or {}).get("value") or (b or {}).get("studio_rent")
+    dld_rent = dld_lookup({"projects": (cfg.get("dld") or {}).get("rents", {})}, l.area, *names)
+    rent = (l.stated_rent or (dld_rent[1]["rent"] if dld_rent else None)
+            or (auto_rent or {}).get("value") or (b or {}).get("studio_rent"))
     rent_src = ("listing" if l.stated_rent else
+                f"DLD: {dld_rent[1]['n']} studio contracts" if dld_rent else
                 f"{auto_rent['n']} rent contracts" if auto_rent else "building table")
     sc = (b or {}).get("service_charge_psf")
     sc_note = ""
@@ -612,8 +636,10 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
     yr = (b or {}).get("completion_year")
     if yr and yr < cfg["filters"]["min_completion_year"]:
         c.flags.append(f"older building ({yr})")
-    if not b:
+    if not b and not info_hit and not dld_hit:
         c.flags.append("building not in config (data unverified)")
+    if dld_hit and dld_hit[1].get("n", 99) < 3:
+        c.flags.append(f"thin sales data ({dld_hit[1]['n']} sales)")
     return c
 
 

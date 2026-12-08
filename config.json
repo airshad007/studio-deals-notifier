@@ -75,7 +75,7 @@
     "min_discount_bucket": "fair",
     "include_unverified": false,
     "send_summary": true,
-    "summary_when_empty": false,
+    "summary_when_empty": true,
     "forget_after_days": 60,
     "require": [
       "sales_comps",
@@ -135,5 +135,39 @@
       "lat": 25.0438,
       "lon": 55.1917
     }
-  ]
+  ],
+  "developer_tiers": {
+    "1": [
+      "emaar",
+      "nakheel",
+      "meraas",
+      "dubai properties",
+      "sobha",
+      "ellington",
+      "omniyat",
+      "select",
+      "aldar",
+      "meydan",
+      "dubai hills estate"
+    ],
+    "2": [
+      "danube",
+      "binghatti",
+      "damac",
+      "samana",
+      "tiger",
+      "prescott",
+      "object 1",
+      "object one",
+      "reportage",
+      "imtiaz",
+      "vincitore",
+      "aqua",
+      "azizi",
+      "oro24",
+      "ginco",
+      "pantheon"
+    ],
+    "_note": "Matched against the developer name (building table or DLD project register). Tier 3 = everything else that is known but not listed; unknown developers stay unrated."
+  }
 }
