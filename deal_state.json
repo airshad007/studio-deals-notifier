@@ -1,5 +1,27 @@
 {
  "_meta": {
+  "held_buildings": {
+   "Burj Sabah": [
+    "rent",
+    "sales data"
+   ],
+   "Five Jumeirah Village": [
+    "completion year",
+    "rent"
+   ],
+   "Florence 1": [
+    "completion year",
+    "rent",
+    "sales data"
+   ],
+   "Orchidea Residence": [
+    "rent",
+    "sales data"
+   ],
+   "The Community": [
+    "rent"
+   ]
+  },
   "location_ids": {},
   "market": {
    "fetched": "2026-12-05T14:16:48.374495+00:00",
@@ -7,13 +29,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 166,
+   "left": 162,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 26
+   "2026-12": 31
   }
  },
  "id:173337306": {
@@ -33,7 +55,7 @@
  },
  "id:175128414": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 470000.0
  },
  "id:175129370": {
@@ -88,7 +110,7 @@
  },
  "id:177797100": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "price": 500000.0
  },
  "id:177797119": {
@@ -123,7 +145,7 @@
  },
  "id:180491133": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 499999.0
  },
  "id:180501732": {
@@ -191,6 +213,16 @@
   "last_seen": "2026-12-04",
   "price": 490000.0
  },
+ "id:184240628": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 499999.0
+ },
+ "id:184247612": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 495000.0
+ },
  "unit:aljawhararesidences|392": {
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-04",
@@ -203,7 +235,7 @@
  },
  "unit:almanaratower|448": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 470000.0
  },
  "unit:burjsabah|298": {
@@ -288,7 +320,7 @@
  },
  "unit:livinggarden2|513": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 499999.0
  },
  "unit:magnolia1|539": {
@@ -301,9 +333,14 @@
   "last_seen": "2026-12-04",
   "price": 480000.0
  },
+ "unit:mayresidence4|654": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 495000.0
+ },
  "unit:mayresidence5|495": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-07",
+  "last_seen": "2026-12-08",
   "price": 500000.0
  },
  "unit:orchidearesidence|410": {
