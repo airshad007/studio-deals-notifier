@@ -1,25 +1,9 @@
 {
  "_meta": {
   "held_buildings": {
-   "Burj Sabah": [
-    "rent",
-    "sales data"
-   ],
-   "Five Jumeirah Village": [
-    "completion year",
-    "rent"
-   ],
-   "Florence 1": [
-    "completion year",
-    "rent",
-    "sales data"
-   ],
    "Orchidea Residence": [
     "rent",
     "sales data"
-   ],
-   "The Community": [
-    "rent"
    ]
   },
   "location_ids": {},
@@ -29,13 +13,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 162,
+   "left": 156,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 31
+   "2026-12": 36
   }
  },
  "id:173337306": {
@@ -95,7 +79,7 @@
  },
  "id:176473972": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 470000.0
  },
  "id:176485293": {
@@ -208,10 +192,20 @@
   "last_seen": "2026-12-04",
   "price": 495000.0
  },
+ "id:182515571": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 469999.0
+ },
  "id:182517577": {
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-04",
   "price": 490000.0
+ },
+ "id:183797690": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 470000.0
  },
  "id:184240628": {
   "first_sent": "2026-12-08",
@@ -223,6 +217,16 @@
   "last_seen": "2026-12-08",
   "price": 495000.0
  },
+ "id:184262279": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 460000.0
+ },
+ "id:184262880": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 450000.0
+ },
  "unit:aljawhararesidences|392": {
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-04",
@@ -230,7 +234,7 @@
  },
  "unit:aljawhararesidences|434": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-04",
+  "last_seen": "2026-12-08",
   "price": 470000.0
  },
  "unit:almanaratower|448": {
@@ -318,6 +322,16 @@
   "last_seen": "2026-12-04",
   "price": 440000.0
  },
+ "unit:layamansion|408": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 450000.0
+ },
+ "unit:layamansion|409": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 460000.0
+ },
  "unit:livinggarden2|513": {
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-08",
@@ -332,6 +346,11 @@
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-04",
   "price": 480000.0
+ },
+ "unit:mayresidence1|397": {
+  "first_sent": "2026-12-08",
+  "last_seen": "2026-12-08",
+  "price": 470000.0
  },
  "unit:mayresidence4|654": {
   "first_sent": "2026-12-08",
