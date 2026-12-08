@@ -48,7 +48,8 @@
     "discount": {
       "great": 15,
       "good": 10,
-      "fair": 8
+      "fair": 8,
+      "market": 0
     },
     "yield": {
       "great": {
@@ -74,7 +75,7 @@
     "size_tolerance": 0.25
   },
   "notify": {
-    "min_discount_bucket": "fair",
+    "min_discount_bucket": "market",
     "include_unverified": false,
     "send_summary": true,
     "summary_when_empty": true,

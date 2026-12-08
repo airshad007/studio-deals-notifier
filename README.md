@@ -35,7 +35,7 @@ Each run:
 | Line | Meaning |
 |---|---|
 | 💰 Price | AED and USD, size, AED per sq ft |
-| 📉 Discount | % below the building's recent registered (DLD) studio sales per sq ft. **Great** ≥15%, **Good** 10–15%, **Fair** 8–10% (the minimum for a real deal), **Poor** <8% |
+| 📉 Discount | % below the building's recent registered (DLD) studio sales per sq ft. **Great** ≥15%, **Good** 10–15%, **Fair** 8–10% (the minimum for a real deal), 🔵 **At market** 0–8% below (sent, labelled as not a discount); above recent sales is filtered out |
 | 🏗 Built | completion year and age (flagged if before 2019) |
 | 👷 Developer | name and tier: 1 = top names, 2 = established, 3 = weak |
 | ⭐ Reviews | resident rating and number of reviews |
@@ -44,7 +44,7 @@ Each run:
 | 🕌 Mosque | nearest mosque and walking minutes (for info, never filters) |
 | ⚠️ Flags | count and list: maintenance complaints, occupancy <90%, unit <350 sq ft, service charge >AED 18/sq ft, hotel apartment, older building, building not in the table. The API doesn't provide permit numbers, so that flag is off (`flag_missing_permit` in `config.json`). |
 
-Only Great, Good and Fair deals get a card. To also get cards for listings with no sales data,
+Great, Good, Fair and At-market listings get a card (real deals first); listings above recent sales don't. Set `notify.min_discount_bucket` to `fair` to get real deals only. To also get cards for listings with no sales data,
 set `notify.include_unverified` to `true` in `config.json`.
 
 ## Setup

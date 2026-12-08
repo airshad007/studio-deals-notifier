@@ -525,6 +525,8 @@ def bucket_discount(pct: float, t: dict) -> str:
         return "good"
     if pct >= t["fair"]:
         return "fair"
+    if pct >= t.get("market", 0):
+        return "market"
     return "poor"
 
 
@@ -695,7 +697,7 @@ def nearest_mosque(cfg: dict, lat: float | None, lon: float | None):
 
 
 # --------------------------------------------------------------------------- cards
-ICON = {"great": "🟢", "good": "🟡", "fair": "🟠", "poor": "🔴", "unverified": "⚪"}
+ICON = {"great": "🟢", "good": "🟡", "fair": "🟠", "market": "🔵", "poor": "🔴", "unverified": "⚪"}
 
 
 def fmt_card(c: Card, cfg: dict, now: datetime) -> str:
@@ -718,12 +720,14 @@ def fmt_card(c: Card, cfg: dict, now: datetime) -> str:
         tenancy += f" @ AED {l.stated_rent:,.0f}/yr"
 
     if c.discount_pct is not None:
-        real = "real deal" if c.discount_bucket != "poor" else "not a real deal"
+        real = {"market": "at market, not a discount", "poor": "above market"}.get(
+            c.discount_bucket, "real deal")
         rel = (f"{c.discount_pct:.1f}% below" if c.discount_pct >= 0
                else f"{abs(c.discount_pct):.1f}% ABOVE")
         disc = (f"{rel} DLD comps (AED {c.comp_psf:,.0f}/sq ft, "
                 f"{e(c.comp_note)}) — {ICON[c.discount_bucket]} "
-                f"<b>{c.discount_bucket.upper()}</b> · {real}")
+                f"<b>{'AT MARKET' if c.discount_bucket == 'market' else c.discount_bucket.upper()}</b>"
+                f" · {real}")
     else:
         disc = f"{ICON['unverified']} no DLD comps in config"
 
@@ -771,7 +775,7 @@ def send_telegram(text: str):
 
 
 # --------------------------------------------------------------------------- main
-RANK = {"great": 0, "good": 1, "fair": 2, "unverified": 3, "poor": 4}
+RANK = {"great": 0, "good": 1, "fair": 2, "market": 3, "unverified": 4, "poor": 5}
 
 
 def main():
@@ -941,7 +945,7 @@ def main():
         if missing and not cfg["notify"]["include_unverified"]:
             held.setdefault(c.listing.building or "unknown building", set()).update(missing)
         elif RANK[c.discount_bucket] > min_rank and c.discount_bucket != "unverified":
-            removed["at or above market"] = removed.get("at or above market", 0) + 1
+            removed["above market"] = removed.get("above market", 0) + 1
         elif yr and yr < min_year and RANK[c.discount_bucket] > RANK["good"]:
             removed[f"pre-{min_year} building, not a strong deal"] = removed.get(
                 f"pre-{min_year} building, not a strong deal", 0) + 1
