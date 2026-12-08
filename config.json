@@ -41,7 +41,8 @@
     "price_max": 500000,
     "max_listing_age_days": 20,
     "min_completion_year": 2019,
-    "hide_before_year": 2016
+    "hide_before_year": 2016,
+    "exclude_hotel_apartments": true
   },
   "scoring": {
     "discount": {

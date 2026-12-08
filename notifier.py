@@ -660,12 +660,16 @@ def hard_filter(l: Listing, cfg: dict, now: datetime) -> str | None:
     f = cfg["filters"]
     if l.price > f["price_max"]:
         return "over price cap"
-    b = match_building(l.building, cfg["buildings"])
+    b = find_building(l.building, l.area, cfg["buildings"])
     st = l.completion_status.replace("-", "_")
     if "off" in st or "construction" in st:
         return "off-plan"
     if b and b.get("off_plan"):
         return "off-plan (building not handed over)"
+    if b and b.get("exclude_reason"):
+        return f"{b['name']}: {b['exclude_reason']}"
+    if f.get("exclude_hotel_apartments") and b and b.get("hotel_apartment"):
+        return "hotel units (not a regular tenanted studio)"
     if b and b.get("completion_year") and b["completion_year"] < f.get("hide_before_year", 0):
         return "building too old"
     if not l.created_at:
