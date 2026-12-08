@@ -76,6 +76,64 @@
     "include_unverified": false,
     "send_summary": true,
     "summary_when_empty": false,
-    "forget_after_days": 60
-  }
+    "forget_after_days": 60,
+    "require": [
+      "sales_comps",
+      "completion_year",
+      "yield"
+    ],
+    "_require_note": "A card is sent only when these are known: sales_comps, completion_year, yield (also allowed: developer). Held listings are retried every run and sent once the data exists."
+  },
+  "mosques": [
+    {
+      "name": "Al Karmastaji Mosque",
+      "lat": 25.0671,
+      "lon": 55.2393
+    },
+    {
+      "name": "Masjid Ata Ur Rahman (ORO24)",
+      "lat": 25.0669,
+      "lon": 55.2466
+    },
+    {
+      "name": "Aamina Moossa Geepas Masjid",
+      "lat": 25.0577,
+      "lon": 55.2381
+    },
+    {
+      "name": "Arjan New Masjid (near DBC 1)",
+      "lat": 25.0578,
+      "lon": 55.2383
+    },
+    {
+      "name": "Saleh Bin Lahej Masjid",
+      "lat": 25.0606,
+      "lon": 55.2069
+    },
+    {
+      "name": "District 13 Masjid",
+      "lat": 25.0527,
+      "lon": 55.2087
+    },
+    {
+      "name": "Abdullah Mohammad Alshirawi Masjid",
+      "lat": 25.0711,
+      "lon": 55.2111
+    },
+    {
+      "name": "Circle Mall Mosque",
+      "lat": 25.0658,
+      "lon": 55.2159
+    },
+    {
+      "name": "Al Abrar Masjid",
+      "lat": 25.0449,
+      "lon": 55.2142
+    },
+    {
+      "name": "Al Yaziah Bint Ahmad Bin Mubarak Masjid",
+      "lat": 25.0438,
+      "lon": 55.1917
+    }
+  ]
 }

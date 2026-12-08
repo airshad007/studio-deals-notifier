@@ -19,8 +19,14 @@ Each run:
    occupancy and mosque, and supplies comps where the API has none.
 3. **Sends one card** per new listing that is a real deal (at least 8% below recent sales).
    A listing is sent again only if its price drops.
-   - Listings with **no sales data** for their building are held back, not sent. The summary
-     line names those buildings, so you can add them to `buildings.json`.
+   - **A card goes out only when its key figures are worked out:** recent registered sales
+     (for the discount), the building's completion year, and a yield (rent from the listing,
+     from registered rent contracts, or from `buildings.json`). A listing missing any of these
+     is held back, not sent, and retried every run, so its card goes out once the data is filled
+     in. The summary line and `deal_state.json` (`_meta.held_buildings`) list exactly what's
+     missing per building. Change the list in `config.json` → `notify.require`.
+   - Reviews, occupancy and developer appear on a card only when known; there's no
+     "unverified" line.
    - **Pre-2019 buildings** only get a card when the discount is Good or Great (10%+).
    - Yield uses the building's real service charge when known, otherwise an estimate of
      AED 15/sq ft (`default_service_charge_psf`), and the card says so.
@@ -90,3 +96,19 @@ The bot sends a 🚨 message to Telegram instead of going quiet. Common causes:
   with **probe** and check the raw listing in the log.
 - **Everything held back as "no sales data":** the transactions data isn't being read. The
   **probe** log also prints one raw sale and rent record; share it so the parsing can be adjusted.
+
+## Official DLD data (recommended, monthly)
+Download from [dubailand.gov.ae → Open Data → Real Estate Data](https://dubailand.gov.ae/en/open-data/real-estate-data)
+(each tab has a captcha and a **Download as CSV** button):
+- **Transactions:** last 12 months, Sales. Gives each building's median studio sale price per
+  sq ft, and spots buildings handed over recently.
+- **Project:** Area = Arjan, Jumeirah Village Circle, Jumeirah Village Triangle, a wide date
+  range. Gives each project's developer, status and completion date.
+
+Then run, on your Mac (no setup needed):
+```
+python3 dld_import.py ~/Downloads/transactions-*.csv ~/Downloads/projects-*.csv
+git add dld_comps.json && git commit -m "DLD data" && git push
+```
+`dld_comps.json` is small; the CSVs stay out of the repo (`*.csv` is in `.gitignore`).
+The bot uses DLD figures first, then the API's transactions data, then `buildings.json`.

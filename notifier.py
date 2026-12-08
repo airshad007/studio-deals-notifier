@@ -54,6 +54,8 @@ class Listing:
     url: str = ""
     tenanted: bool | None = None
     stated_rent: float | None = None
+    lat: float | None = None
+    lon: float | None = None
 
 
 @dataclass
@@ -249,10 +251,16 @@ def _hit_to_listing(hit: dict, cfg: dict, area: str = "") -> Listing:
         url = (f"https://www.bayut.com/property/details-{ext}.html"
                if cfg["api"]["platform"] == "other" else "")
     status = _text(_first(hit, "completion_status", "completionStatus", "status")).lower()
+    geo = _first(hit, "coordinates", "geography", "geo") or (
+        (loc or {}).get("coordinates") if isinstance(loc, dict) else None) or (
+        (hit.get("address") or {}).get("coordinates") if isinstance(hit.get("address"), dict) else None)
+    lat = _num(_first(geo, "lat", "latitude")) if isinstance(geo, dict) else 0
+    lon = _num(_first(geo, "lon", "lng", "longitude")) if isinstance(geo, dict) else 0
     l = Listing(
         id=ext, area=area or "Dubai", building=building, price=_num(_first(hit, "price", "amount")),
         size_sqft=round(size), completion_status=status, created_at=created,
         permit=str(permit) if permit else None, title=title, url=url,
+        lat=lat or None, lon=lon or None,
     )
     _tenancy_from_title(l)
     return l
@@ -411,6 +419,89 @@ def market_lookup(table: dict, building: str) -> dict | None:
     return best
 
 
+# --------------------------------------------------------------------------- DLD file
+# dld_comps.json is built from the official DLD transactions export by dld_import.py.
+# DLD project names are spelled differently from listings ("AL JAWHARA TOWER" vs
+# "Al Jawhara Residences"), so names are compared on their distinctive words.
+_STOP = {"the", "at", "by", "of", "and", "in", "residence", "residences", "residency", "tower",
+         "towers", "building", "bldg", "apartments", "apartment", "block", "phase", "wing",
+         "jumeirah", "village", "circle", "triangle", "jvc", "jvt", "dubai", "arjan", "district",
+         "ii", "iii", "iv", "i", "a", "b", "c", "d", "e", "north", "south", "side", "plot",
+         # developer names that listings add but DLD project names usually don't
+         "danube", "oro24", "prescott", "pantheon"}
+_ROMAN = {"i": "1", "ii": "2", "iii": "3", "iv": "4", "one": "1", "two": "2", "three": "3"}
+
+
+def _norm_words(name: str) -> list[str]:
+    t = (name or "").lower().replace("knight bridge", "knightsbridge").replace("kensngton", "kensington")
+    return re.findall(r"[a-z0-9]+", t)
+
+
+def _lead(words: list[str]) -> int:
+    """Index of the first meaningful word; a number word there is part of the name ("One Beverly")."""
+    return next((i for i, w in enumerate(words) if w not in _STOP), -1)
+
+
+def _tokens(name: str) -> set[str]:
+    out = set()
+    words = _norm_words(name)
+    lead = _lead(words)
+    for i, w in enumerate(words):
+        if w in _STOP or ((w.isdigit() or w in _ROMAN) and i != lead):
+            continue
+        if len(w) > 4 and w.endswith("s") and not w.endswith("ss"):
+            w = w[:-1]                                  # greens -> green, views -> view
+        out.add(w)
+    return out
+
+
+def _numbers(name: str) -> set[str]:
+    words = _norm_words(name)
+    lead = _lead(words)
+    return {_ROMAN.get(w, w).lstrip("0") or "0" for i, w in enumerate(words)
+            if (w.isdigit() or w in _ROMAN) and i != lead}
+
+
+def load_dld(path: Path) -> dict:
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def dld_lookup(dld: dict, area: str, *names: str) -> tuple[str, dict] | None:
+    """Best DLD project for any of the given names (listing building, table name, aliases).
+    Every distinctive word of the name must appear in the DLD project name (or one of its
+    '&'-separated parts); a matching tower number is preferred."""
+    projects = dld.get("projects") or {}
+    pools = [projects.get(area, {})] + [v for k, v in projects.items() if k != area]
+    for pool in pools:
+        best, best_score = None, -1e9
+        for proj, rec in pool.items():
+            parts = [proj] + [x for x in re.split(r"[&/]| - ", proj) if x.strip() and x != proj]
+            for part in parts:
+                pt = _tokens(part)
+                if not pt:
+                    continue
+                for n in names:
+                    nt = _tokens(n)
+                    if not nt or not nt <= pt:
+                        continue
+                    if nt != pt and not any(len(w) >= 4 for w in nt):
+                        continue
+                    pn, nn = _numbers(part), _numbers(n)
+                    if nn and pn and not nn & pn:
+                        continue                        # different tower numbers
+                    score = 10 * len(nt) - len(pt - nt) + min(rec.get("n", 0), 50) / 100
+                    if nn and pn:
+                        score += 3
+                    if score > best_score:
+                        best, best_score = (proj, rec), score
+        if best:
+            return best
+    return None
+
+
 # --------------------------------------------------------------------------- scoring
 def norm(s: str) -> str:
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
@@ -448,6 +539,21 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
     b = match_building(l.building, cfg["buildings"])
     c = Card(listing=l, bldg=b)
     market = market or {}
+    names = [l.building] + ([b["name"], *b.get("aliases", [])] if b else [])
+    dld_hit = dld_lookup(cfg.get("dld") or {}, l.area, *names)
+    # Completion year / developer from DLD where the building table has none.
+    info_hit = dld_lookup({"projects": (cfg.get("dld") or {}).get("buildings", {})}, l.area, *names)
+    if info_hit:
+        rec = info_hit[1]
+        extra = {k: rec[k] for k in ("completion_year", "developer") if rec.get(k)}
+        if extra:
+            merged = dict(extra)
+            merged.update({k: v for k, v in (b or {}).items() if v not in (None, "")})
+            if "completion_year" in extra and not (b or {}).get("completion_year"):
+                merged["_year_src"] = ("DLD project register"
+                                       if rec.get("source") == "DLD project register"
+                                       else "DLD: first ready sale")
+            c.bldg = merged
     if l.created_at:
         c.age_days = (now - l.created_at).days
 
@@ -455,7 +561,13 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
     psf = l.price / l.size_sqft if l.size_sqft else None
     auto = market_lookup(market.get("sale_psf", {}), l.building) or (
         market_lookup(market.get("sale_psf", {}), b["name"]) if b else None)
-    if auto:
+    if dld_hit:
+        proj, rec = dld_hit
+        c.comp_psf = rec["psf"]
+        c.comp_note = f"{rec['n']} DLD sales {rec['from']}–{rec['to']}, {proj.title()}"
+        if rec.get("hotel"):
+            c.flags.append("registered as hotel units")
+    elif auto:
         c.comp_psf = auto["value"]
         c.comp_note = f"{auto['n']} DLD sales {auto['from']}–{auto['to']}"
     elif (b or {}).get("dld_comp_psf"):
@@ -524,6 +636,21 @@ def hard_filter(l: Listing, cfg: dict, now: datetime) -> str | None:
     return None
 
 
+def nearest_mosque(cfg: dict, lat: float | None, lon: float | None):
+    """Nearest listed mosque to the listing's map pin: (name, walk minutes, metres)."""
+    import math
+    if not lat or not lon or not cfg.get("mosques"):
+        return None
+    best = None
+    for m in cfg["mosques"]:
+        dy = (m["lat"] - lat) * 111_320
+        dx = (m["lon"] - lon) * 111_320 * math.cos(math.radians(lat))
+        d = math.hypot(dx, dy) * 1.2            # walking route ~20% longer than straight line
+        if best is None or d < best[2]:
+            best = (m["name"], max(1, round(d / 80)), round(d))
+    return best
+
+
 # --------------------------------------------------------------------------- cards
 ICON = {"great": "🟢", "good": "🟡", "fair": "🟠", "poor": "🔴", "unverified": "⚪"}
 
@@ -534,11 +661,15 @@ def fmt_card(c: Card, cfg: dict, now: datetime) -> str:
     psf = l.price / l.size_sqft if l.size_sqft else 0
     usd = l.price / AED_PER_USD / 1000
     yr = b.get("completion_year")
-    age = f"{yr} ({now.year - yr} yrs)" if yr else "unverified"
+    age = (f"{yr} ({now.year - yr} yrs)" + (f" · {b['_year_src']}" if b.get("_year_src") else "")
+           if yr else "")
     tier = b.get("developer_tier")
-    dev = f"{e(b.get('developer', 'unknown'))} · {'Tier ' + str(tier) if tier else 'unrated'}"
+    dev = (f"{e(b['developer'])}" + (f" · Tier {tier}" if tier else "")) if b.get("developer") else ""
     rv = b.get("review_rating")
-    reviews = (f"{rv}/5 ({b.get('review_count', '?')} reviews)" if rv else "unverified")
+    reviews = (f"{rv}/5 ({b.get('review_count', '?')} reviews)"
+               + (" · repeated maintenance complaints" if b.get("maintenance_complaints") else "")
+               if rv else "")
+    occ = b.get("occupancy_pct")
     tenancy = {True: "Tenanted", False: "Vacant", None: "Tenancy n/a"}[l.tenanted]
     if l.stated_rent:
         tenancy += f" @ AED {l.stated_rent:,.0f}/yr"
@@ -559,24 +690,32 @@ def fmt_card(c: Card, cfg: dict, now: datetime) -> str:
     else:
         yld = f"{ICON['unverified']} unverified (no rent/service charge data)"
 
+    near = nearest_mosque(cfg, l.lat, l.lon)
     mosque = b.get("mosque")
-    mosque_s = (f"{e(mosque)} ~{b.get('mosque_walk_min', '?')} min walk" if mosque else "unverified")
+    if near:
+        mosque_s = f"{e(near[0])} ~{near[1]} min walk (~{near[2]} m, est. from map pin)"
+    elif mosque:
+        mosque_s = f"{e(mosque)} ~{b.get('mosque_walk_min', '?')} min walk"
+    else:
+        mosque_s = "unverified"
     flags = (f"⚠️ <b>{len(c.flags)} warning flag{'s' * (len(c.flags) != 1)}</b>: "
              + e("; ".join(c.flags))) if c.flags else "✅ No warning flags"
 
-    return "\n".join([
+    lines = [
         f"🏢 <b>{e(l.building or 'Unknown building')}</b> · {e(l.area)}",
         f"💰 AED {l.price:,.0f} (USD {usd:,.1f}K) · {l.size_sqft:,.0f} sq ft · AED {psf:,.0f}/sq ft",
         f"📉 {disc}",
-        f"🏗 Built: {age}",
-        f"👷 Developer: {dev}",
-        f"⭐ Reviews: {reviews}",
+        f"🏗 Built: {age}" if age else "",
+        f"👷 Developer: {dev}" if dev else "",
+        f"⭐ Reviews: {reviews}" if reviews else "",
+        f"🏠 Occupancy: ~{occ}%" if occ is not None else "",
         f"🕒 Listed {c.age_days} days ago · {tenancy}",
         f"💵 Yield: {yld}",
         f"🕌 Mosque: {mosque_s}",
         flags,
         f'🔗 <a href="{e(l.url)}">Open listing</a>',
-    ])
+    ]
+    return "\n".join(x for x in lines if x)
 
 
 def send_telegram(text: str):
@@ -617,6 +756,7 @@ def main():
 
     cfg = json.loads(Path(args.config).read_text())
     cfg["buildings"] = json.loads(Path(args.buildings).read_text())
+    cfg["dld"] = load_dld(HERE / "dld_comps.json")
     now = (datetime.fromisoformat(args.now).replace(tzinfo=timezone.utc)
            if args.now else datetime.now(timezone.utc))
 
@@ -741,13 +881,22 @@ def main():
     # discount is Good or Great.
     min_rank = RANK[cfg["notify"]["min_discount_bucket"]]
     min_year = cfg["filters"]["min_completion_year"]
-    held: dict[str, int] = {}
+    held: dict[str, set] = {}
+    required = cfg["notify"].get("require", ["sales_comps", "completion_year", "yield"])
     keep = []
     for c in cards:
         yr = (c.bldg or {}).get("completion_year")
-        if c.discount_bucket == "unverified" and not cfg["notify"]["include_unverified"]:
-            held[c.listing.building or "unknown building"] = held.get(
-                c.listing.building or "unknown building", 0) + 1
+        missing = []
+        if "sales_comps" in required and c.discount_bucket == "unverified":
+            missing.append("sales data")
+        if "completion_year" in required and not yr:
+            missing.append("completion year")
+        if "yield" in required and c.yield_gross is None:
+            missing.append("rent")
+        if "developer" in required and not (c.bldg or {}).get("developer"):
+            missing.append("developer")
+        if missing and not cfg["notify"]["include_unverified"]:
+            held.setdefault(c.listing.building or "unknown building", set()).update(missing)
         elif RANK[c.discount_bucket] > min_rank and c.discount_bucket != "unverified":
             removed["at or above market"] = removed.get("at or above market", 0) + 1
         elif yr and yr < min_year and RANK[c.discount_bucket] > RANK["good"]:
@@ -798,9 +947,10 @@ def main():
 
     held_line = ""
     if held:
-        names = sorted(held, key=lambda k: -held[k])
-        held_line = (f" Held back, no sales data yet: {sum(held.values())} "
-                     f"({', '.join(names[:6])}{'…' if len(names) > 6 else ''}).")
+        parts = [f"{k} (no {', '.join(sorted(v))})" for k, v in sorted(held.items())]
+        held_line = (f" Held back until data is filled in: "
+                     f"{'; '.join(parts[:8])}{'…' if len(parts) > 8 else ''}.")
+        meta["held_buildings"] = {k: sorted(v) for k, v in held.items()}
     summary = (f"📊 Run {now:%Y-%m-%d %H:%M} UTC — {len(listings)} fetched, "
                f"{len(cards)} passed, {sent} new card(s). Removed: "
                + (", ".join(f"{k} {v}" for k, v in sorted(removed.items())) or "none")
