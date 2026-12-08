@@ -69,7 +69,8 @@
       "max_service_charge_psf": 18,
       "flag_missing_permit": false
     },
-    "default_service_charge_psf": 15
+    "default_service_charge_psf": 15,
+    "size_tolerance": 0.25
   },
   "notify": {
     "min_discount_bucket": "fair",

@@ -596,6 +596,19 @@ def score(l: Listing, cfg: dict, now: datetime, market: dict | None = None) -> C
         c.comp_note = str(b.get("dld_comp_note", "building table"))
     if psf and c.comp_psf:
         c.discount_pct = (c.comp_psf - psf) / c.comp_psf * 100
+        # Per-sq-ft comparisons flatter units much larger (or smaller) than the building's
+        # typical studio, so when the size is off by >25% also compare total price and use
+        # the less flattering of the two.
+        typ = dld_hit[1].get("median_sqft") if dld_hit else None
+        tol = cfg["scoring"].get("size_tolerance", 0.25)
+        if typ and l.size_sqft and abs(l.size_sqft - typ) > tol * typ:
+            typical_price = c.comp_psf * typ
+            by_price = (typical_price - l.price) / typical_price * 100
+            c.flags.append(f"size {l.size_sqft:,.0f} sq ft vs typical studio {typ:,} sq ft here: "
+                           "check for terrace or a size error")
+            if by_price < c.discount_pct:
+                c.discount_pct = by_price
+                c.comp_note += f"; size-adjusted: vs typical studio price AED {typical_price:,.0f}"
         c.discount_bucket = bucket_discount(c.discount_pct, cfg["scoring"]["discount"])
 
     # Yield: stated rent > live Ejari rents > building table; service charge from table or estimate.
