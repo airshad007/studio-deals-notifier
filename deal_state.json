@@ -1,8 +1,8 @@
 {
  "_meta": {
   "held_buildings": {
-   "Orchidea Residence": [
-    "rent",
+   "The Manhattan Tower": [
+    "completion year",
     "sales data"
    ]
   },
@@ -13,13 +13,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 125,
+   "left": 120,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 67
+   "2026-12": 72
   }
  },
  "id:173337306": {
@@ -94,7 +94,7 @@
  },
  "id:177797100": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 500000.0
  },
  "id:177797119": {
@@ -152,6 +152,11 @@
   "last_seen": "2026-12-04",
   "price": 449990.0
  },
+ "id:180519768": {
+  "first_sent": "2026-12-14",
+  "last_seen": "2026-12-14",
+  "price": 500000.0
+ },
  "id:180932979": {
   "first_sent": "2026-12-04",
   "last_seen": "2026-12-04",
@@ -194,7 +199,7 @@
  },
  "id:182515571": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 469999.0
  },
  "id:182517577": {
@@ -204,7 +209,7 @@
  },
  "id:183797690": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 470000.0
  },
  "id:184240628": {
@@ -214,22 +219,22 @@
  },
  "id:184247612": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 495000.0
  },
  "id:184262279": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 460000.0
  },
  "id:184262880": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 450000.0
  },
  "id:185129401": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 470000.0
  },
  "id:185136084": {
@@ -334,17 +339,17 @@
  },
  "unit:layamansion|408": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 450000.0
  },
  "unit:layamansion|409": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 460000.0
  },
  "unit:layamansion|410": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 470000.0
  },
  "unit:livinggarden2|513": {
@@ -364,17 +369,22 @@
  },
  "unit:mayresidence1|397": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 470000.0
+ },
+ "unit:mayresidence2|422": {
+  "first_sent": "2026-12-14",
+  "last_seen": "2026-12-14",
+  "price": 500000.0
  },
  "unit:mayresidence4|654": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 495000.0
  },
  "unit:mayresidence5|495": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-13",
+  "last_seen": "2026-12-14",
   "price": 500000.0
  },
  "unit:orchidearesidence|410": {
