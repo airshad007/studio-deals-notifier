@@ -17,13 +17,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 115,
+   "left": 110,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 77
+   "2026-12": 82
   }
  },
  "id:173337306": {
