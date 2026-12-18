@@ -17,13 +17,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 106,
+   "left": 100,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 87
+   "2026-12": 92
   }
  },
  "id:173337306": {
@@ -158,7 +158,7 @@
  },
  "id:180519768": {
   "first_sent": "2026-12-14",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 500000.0
  },
  "id:180932979": {
@@ -203,7 +203,7 @@
  },
  "id:182515571": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 469999.0
  },
  "id:182517577": {
@@ -213,7 +213,7 @@
  },
  "id:183797690": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "id:184240628": {
@@ -223,7 +223,7 @@
  },
  "id:184247612": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 495000.0
  },
  "id:184262279": {
@@ -238,7 +238,7 @@
  },
  "id:185129401": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "id:185136084": {
@@ -248,12 +248,12 @@
  },
  "id:188214645": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 500000.0
  },
  "id:188217359": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "unit:aljawhararesidences|392": {
@@ -268,7 +268,7 @@
  },
  "unit:aljawhararesidences|436": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "unit:almanaratower|448": {
@@ -368,7 +368,7 @@
  },
  "unit:layamansion|410": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "unit:livinggarden2|513": {
@@ -388,17 +388,17 @@
  },
  "unit:mayresidence1|397": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 470000.0
  },
  "unit:mayresidence2|422": {
   "first_sent": "2026-12-14",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 500000.0
  },
  "unit:mayresidence4|654": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 495000.0
  },
  "unit:mayresidence5|495": {
@@ -418,7 +418,7 @@
  },
  "unit:samanagreens|425": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-17",
+  "last_seen": "2026-12-18",
   "price": 500000.0
  },
  "unit:sirajtower|412": {
