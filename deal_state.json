@@ -5,10 +5,6 @@
     "rent",
     "sales data"
    ],
-   "Park Vista": [
-    "completion year",
-    "sales data"
-   ],
    "The Manhattan Tower": [
     "completion year",
     "sales data"
@@ -21,13 +17,13 @@
    "sale_psf": {}
   },
   "plan_remaining": {
-   "left": 60,
+   "left": 54,
    "month": "2026-12"
   },
   "search_path": "/search-properties",
   "transaction_path": "/get-transactions",
   "usage": {
-   "2026-12": 133
+   "2026-12": 138
   }
  },
  "id:173337306": {
@@ -217,7 +213,7 @@
  },
  "id:183797690": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "id:184240628": {
@@ -227,7 +223,7 @@
  },
  "id:184247612": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 495000.0
  },
  "id:184262279": {
@@ -242,7 +238,7 @@
  },
  "id:185129401": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "id:185136084": {
@@ -252,27 +248,27 @@
  },
  "id:188214645": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "id:188217359": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "id:190400953": {
   "first_sent": "2026-12-22",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "id:190842474": {
   "first_sent": "2026-12-24",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "id:190843729": {
   "first_sent": "2026-12-24",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 460000.0
  },
  "unit:aljawhararesidences|392": {
@@ -282,7 +278,7 @@
  },
  "unit:aljawhararesidences|433": {
   "first_sent": "2026-12-24",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 460000.0
  },
  "unit:aljawhararesidences|434": {
@@ -292,7 +288,7 @@
  },
  "unit:aljawhararesidences|436": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "unit:almanaratower|448": {
@@ -392,7 +388,7 @@
  },
  "unit:layamansion|410": {
   "first_sent": "2026-12-10",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "unit:livinggarden2|513": {
@@ -412,7 +408,7 @@
  },
  "unit:mayresidence1|397": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 470000.0
  },
  "unit:mayresidence2|422": {
@@ -422,17 +418,17 @@
  },
  "unit:mayresidence4|654": {
   "first_sent": "2026-12-08",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 495000.0
  },
  "unit:mayresidence5|495": {
   "first_sent": "2026-12-04",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "unit:o2tower|349": {
   "first_sent": "2026-12-24",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "unit:orchidearesidence|410": {
@@ -447,7 +443,7 @@
  },
  "unit:samanagreens|425": {
   "first_sent": "2026-12-17",
-  "last_seen": "2026-12-25",
+  "last_seen": "2026-12-26",
   "price": 500000.0
  },
  "unit:sirajtower|412": {
